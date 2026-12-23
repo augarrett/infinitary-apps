@@ -235,6 +235,9 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
   { parts: family("cards"), files: [
     "ios/Infinitary/CardRuntime/cardHost.ts",
     "ios/Infinitary/InfinitaryApp/CardAssets/CardHost.generated.js",
+    // The catalog file both hosts read the catalog and the page's language from, loaded before either.
+    "ios/Infinitary/CardRuntime/cardCatalog.ts",
+    "ios/Infinitary/InfinitaryApp/CardAssets/CardCatalog.generated.js",
     "ios/Infinitary/InfinitaryApp/CardAssets/jetbrainsmono-italic-cyrillic-ext.woff2",
     "ios/Infinitary/InfinitaryApp/CardAssets/jetbrainsmono-italic-cyrillic.woff2",
     "ios/Infinitary/InfinitaryApp/CardAssets/jetbrainsmono-italic-greek.woff2",
@@ -381,6 +384,8 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/CardRuntime/panelActions.ts",
     "ios/Infinitary/CardRuntime/panelHost.ts",
     "ios/Infinitary/InfinitaryApp/CardAssets/PanelHost.generated.js",
+    "ios/Infinitary/CardRuntime/cardCatalog.ts",
+    "ios/Infinitary/InfinitaryApp/CardAssets/CardCatalog.generated.js",
     "ios/Infinitary/InfinitaryApp/PanelWebView.swift",
     "ios/Infinitary/InfinitaryApp/PhonePanelCardPane.swift",
     "ios/Infinitary/InfinitaryApp/PhonePanelFileStrip.swift",
