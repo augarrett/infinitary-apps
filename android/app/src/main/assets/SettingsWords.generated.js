@@ -29796,7 +29796,7 @@ ${events}` : prompt;
   });
   object({
     watched: literal(true).optional(),
-    /** The captain's Start now placed it: no computer's own hours keep it off its computer until it closes. */
+    /** The captain's Start now placed it, or a move for the hours was cancelled: no computer's own hours keep it off its computer until it closes. */
     startNow: literal(true).optional(),
     moved: number().optional(),
     paused: object({

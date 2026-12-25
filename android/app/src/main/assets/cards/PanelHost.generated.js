@@ -359677,7 +359677,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   });
   const hoursWatchSchema = object({
     watched: literal(true).optional(),
-    /** The captain's Start now placed it: no computer's own hours keep it off its computer until it closes. */
+    /** The captain's Start now placed it, or a move for the hours was cancelled: no computer's own hours keep it off its computer until it closes. */
     startNow: literal(true).optional(),
     moved: number().optional(),
     paused: object({
@@ -362615,7 +362615,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     computer_move: computerMoveSchema.optional(),
     /** The captain's keep of the task in its computer's heavy-run line, written only by the host (`lineKeepSchema`). */
     line_kept: lineKeepSchema.optional(),
-    /** The end of a direction's hours watched for a started Automatic task, written only by the host (`hoursWatchSchema`). */
+    /** What the app keeps of a started Automatic task for its computer's own work hours, written only by the host (`hoursWatchSchema`). */
     hours_watch: hoursWatchSchema.optional(),
     /** A switch to another model waiting for its crewmate's turn to end, written only by the host (`modelSwitchSchema`). */
     model_switch: modelSwitchSchema.optional(),
