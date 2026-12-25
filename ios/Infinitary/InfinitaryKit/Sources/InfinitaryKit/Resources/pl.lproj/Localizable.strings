@@ -4794,6 +4794,8 @@
 "recordLabelMore" = "Więcej";
 "recordLandsCare" = "staranność: %1$@";
 "recordLandsMerged" = "scalone";
+"recordLengthHoursMinutes" = "%1$@ godz. %2$@ min";
+"recordLengthUnderMinute" = "poniżej 1 min";
 "recordLinkedFollowUp" = "dodano zadanie pochodne: „%2$@” (%1$@)";
 "recordLinkedRelated" = "powiązane z zadaniem „%2$@” (%1$@)";
 "recordLinkedReplaces" = "zastępuje zadanie „%2$@” (%1$@)";
@@ -8852,10 +8854,13 @@
 "taskChecksError" = "z błędem";
 "taskChecksFailed" = "niezaliczona";
 "taskChecksIncomplete" = "odczyt niepełny";
+"taskChecksMergedOutside" = "scalono poza aplikacją";
 "taskChecksNeedsDecision" = "wymaga decyzji";
 "taskChecksNeutral" = "neutralna";
+"taskChecksNoPullRequest" = "nie ma jeszcze pull requesta";
 "taskChecksNone" = "bez kontroli";
 "taskChecksNoneReported" = "nic nie zgłoszono";
+"taskChecksOtherVersion" = "nie odczytano dla tej wersji";
 "taskChecksOutOfDate" = "nieaktualna";
 "taskChecksPassed" = "zaliczona";
 "taskChecksRequiredNotReported" = "wymagana, niezgłoszona";
@@ -9154,6 +9159,12 @@
 "uiTaskFactsBrowser" = "Przeglądarka";
 "uiTaskFactsBudget" = "Budżet: %1$@";
 "uiTaskFactsChecks" = "Kontrole";
+"uiTaskFactsChecksAfter" = "%1$@ po %2$@";
+"uiTaskFactsChecksFor" = "%1$@ od %2$@";
+"uiTaskFactsChecksIn" = "%1$@ w %2$@";
+"uiTaskFactsChecksRead" = "Odczyt %1$@";
+"uiTaskFactsChecksStarted" = "Start %1$@";
+"uiTaskFactsChecksStartedRead" = "Start %2$@ · odczyt %1$@";
 "uiTaskFactsDifficulty" = "Trudność";
 "uiTaskFactsModel" = "Model";
 "uiTaskFactsNow" = "Teraz";

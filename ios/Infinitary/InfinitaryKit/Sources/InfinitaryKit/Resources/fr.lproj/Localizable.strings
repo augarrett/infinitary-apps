@@ -4794,6 +4794,8 @@
 "recordLabelMore" = "Plus";
 "recordLandsCare" = "soin : %1$@";
 "recordLandsMerged" = "fusionnée";
+"recordLengthHoursMinutes" = "%1$@ h %2$@ min";
+"recordLengthUnderMinute" = "moins d’1 min";
 "recordLinkedFollowUp" = "tâche de suivi classée : « %2$@ » (%1$@)";
 "recordLinkedRelated" = "liée à « %2$@ » (%1$@)";
 "recordLinkedReplaces" = "remplace « %2$@ » (%1$@)";
@@ -8852,10 +8854,13 @@
 "taskChecksError" = "en anomalie";
 "taskChecksFailed" = "échouée";
 "taskChecksIncomplete" = "lecture incomplète";
+"taskChecksMergedOutside" = "fusionnée en dehors de l’app";
 "taskChecksNeedsDecision" = "en attente de décision";
 "taskChecksNeutral" = "neutre";
+"taskChecksNoPullRequest" = "pas encore de demande de tirage";
 "taskChecksNone" = "aucune vérification";
 "taskChecksNoneReported" = "aucune signalée";
+"taskChecksOtherVersion" = "pas lues pour cette version";
 "taskChecksOutOfDate" = "obsolète";
 "taskChecksPassed" = "réussie";
 "taskChecksRequiredNotReported" = "obligatoire, non signalée";
@@ -9154,6 +9159,12 @@
 "uiTaskFactsBrowser" = "Navigateur";
 "uiTaskFactsBudget" = "Budget : %1$@";
 "uiTaskFactsChecks" = "Vérifications";
+"uiTaskFactsChecksAfter" = "%1$@ après %2$@";
+"uiTaskFactsChecksFor" = "%1$@ depuis %2$@";
+"uiTaskFactsChecksIn" = "%1$@ en %2$@";
+"uiTaskFactsChecksRead" = "Lecture %1$@";
+"uiTaskFactsChecksStarted" = "Début %1$@";
+"uiTaskFactsChecksStartedRead" = "Début %2$@ · lecture %1$@";
 "uiTaskFactsDifficulty" = "Difficulté";
 "uiTaskFactsModel" = "Modèle";
 "uiTaskFactsNow" = "Maintenant";

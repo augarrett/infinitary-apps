@@ -5973,6 +5973,8 @@
     <string name="recordLabelMore">Více</string>
     <string name="recordLandsCare">důkladnost: %1$s</string>
     <string name="recordLandsMerged">sloučeno</string>
+    <string name="recordLengthHoursMinutes">%1$s h %2$s min</string>
+    <string name="recordLengthUnderMinute">méně než 1 min</string>
     <string name="recordLinkedFollowUp">vytvořen navazující úkol: „%2$s“ (%1$s)</string>
     <string name="recordLinkedRelated">souvisí s úkolem „%2$s“ (%1$s)</string>
     <string name="recordLinkedReplaces">nahrazuje úkol „%2$s“ (%1$s)</string>
@@ -10733,6 +10735,7 @@
         <item quantity="other">%1$s selhalo</item>
     </plurals>
     <string name="taskChecksIncomplete">načteno neúplně</string>
+    <string name="taskChecksMergedOutside">sloučeno mimo aplikaci</string>
     <string name="taskChecksNeedsDecision">vyžaduje rozhodnutí</string>
     <plurals name="taskChecksNeedsDecisionCount">
         <item quantity="one">%1$s vyžaduje rozhodnutí</item>
@@ -10747,8 +10750,10 @@
         <item quantity="many">%1$s neutrální</item>
         <item quantity="other">%1$s neutrálních</item>
     </plurals>
+    <string name="taskChecksNoPullRequest">zatím bez pull requestu</string>
     <string name="taskChecksNone">žádné kontroly</string>
     <string name="taskChecksNoneReported">žádné nehlášeny</string>
+    <string name="taskChecksOtherVersion">pro tuto verzi nenačteny</string>
     <string name="taskChecksOutOfDate">zastaralá</string>
     <plurals name="taskChecksOutOfDateCount">
         <item quantity="one">%1$s zastaralá</item>
@@ -11125,6 +11130,12 @@
     <string name="uiTaskFactsBrowser">Prohlížeč</string>
     <string name="uiTaskFactsBudget">Rozpočet: %1$s</string>
     <string name="uiTaskFactsChecks">Kontroly</string>
+    <string name="uiTaskFactsChecksAfter">%1$s po %2$s</string>
+    <string name="uiTaskFactsChecksFor">%1$s už %2$s</string>
+    <string name="uiTaskFactsChecksIn">%1$s za %2$s</string>
+    <string name="uiTaskFactsChecksRead">Načteno %1$s</string>
+    <string name="uiTaskFactsChecksStarted">Začátek %1$s</string>
+    <string name="uiTaskFactsChecksStartedRead">Začátek %2$s · načteno %1$s</string>
     <string name="uiTaskFactsDifficulty">Obtížnost</string>
     <plurals name="uiTaskFactsFoldedDone">
         <item quantity="one">%1$s hotovo</item>

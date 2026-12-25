@@ -4794,6 +4794,8 @@
 "recordLabelMore" = "المزيد";
 "recordLandsCare" = "العناية: %1$@";
 "recordLandsMerged" = "دُمج";
+"recordLengthHoursMinutes" = "%1$@ س %2$@ د";
+"recordLengthUnderMinute" = "أقل من 1 د";
 "recordLinkedFollowUp" = "أُنشئت مهمة لاحقة: «%2$@» (%1$@)";
 "recordLinkedRelated" = "مرتبطة بـ «%2$@» (%1$@)";
 "recordLinkedReplaces" = "تحل محل «%2$@» (%1$@)";
@@ -8852,10 +8854,13 @@
 "taskChecksError" = "خطأ";
 "taskChecksFailed" = "فشلت";
 "taskChecksIncomplete" = "القراءة غير مكتملة";
+"taskChecksMergedOutside" = "دُمج خارج التطبيق";
 "taskChecksNeedsDecision" = "يحتاج إلى قرار";
 "taskChecksNeutral" = "محايد";
+"taskChecksNoPullRequest" = "لا يوجد طلب سحب بعد";
 "taskChecksNone" = "لا فحوصات";
 "taskChecksNoneReported" = "لم يُبلَّغ عن شيء";
+"taskChecksOtherVersion" = "لم تُقرأ لهذه النسخة";
 "taskChecksOutOfDate" = "قديم";
 "taskChecksPassed" = "نجحت";
 "taskChecksRequiredNotReported" = "مطلوب، لم يُبلَّغ عنه";
@@ -9154,6 +9159,12 @@
 "uiTaskFactsBrowser" = "المتصفح";
 "uiTaskFactsBudget" = "الميزانية: %1$@";
 "uiTaskFactsChecks" = "الفحوصات";
+"uiTaskFactsChecksAfter" = "%1$@ بعد %2$@";
+"uiTaskFactsChecksFor" = "%1$@ منذ %2$@";
+"uiTaskFactsChecksIn" = "%1$@ خلال %2$@";
+"uiTaskFactsChecksRead" = "القراءة %1$@";
+"uiTaskFactsChecksStarted" = "البدء %1$@";
+"uiTaskFactsChecksStartedRead" = "البدء %2$@ · القراءة %1$@";
 "uiTaskFactsDifficulty" = "الصعوبة";
 "uiTaskFactsModel" = "النموذج";
 "uiTaskFactsNow" = "الآن";

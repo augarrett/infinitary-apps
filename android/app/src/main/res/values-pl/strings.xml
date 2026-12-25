@@ -5973,6 +5973,8 @@
     <string name="recordLabelMore">Więcej</string>
     <string name="recordLandsCare">staranność: %1$s</string>
     <string name="recordLandsMerged">scalone</string>
+    <string name="recordLengthHoursMinutes">%1$s godz. %2$s min</string>
+    <string name="recordLengthUnderMinute">poniżej 1 min</string>
     <string name="recordLinkedFollowUp">dodano zadanie pochodne: „%2$s” (%1$s)</string>
     <string name="recordLinkedRelated">powiązane z zadaniem „%2$s” (%1$s)</string>
     <string name="recordLinkedReplaces">zastępuje zadanie „%2$s” (%1$s)</string>
@@ -10733,6 +10735,7 @@
         <item quantity="other">%1$s niezaliczonej</item>
     </plurals>
     <string name="taskChecksIncomplete">odczyt niepełny</string>
+    <string name="taskChecksMergedOutside">scalono poza aplikacją</string>
     <string name="taskChecksNeedsDecision">wymaga decyzji</string>
     <plurals name="taskChecksNeedsDecisionCount">
         <item quantity="one">%1$s wymaga decyzji</item>
@@ -10747,8 +10750,10 @@
         <item quantity="many">%1$s neutralnych</item>
         <item quantity="other">%1$s neutralnej</item>
     </plurals>
+    <string name="taskChecksNoPullRequest">nie ma jeszcze pull requesta</string>
     <string name="taskChecksNone">bez kontroli</string>
     <string name="taskChecksNoneReported">nic nie zgłoszono</string>
+    <string name="taskChecksOtherVersion">nie odczytano dla tej wersji</string>
     <string name="taskChecksOutOfDate">nieaktualna</string>
     <plurals name="taskChecksOutOfDateCount">
         <item quantity="one">%1$s nieaktualna</item>
@@ -11125,6 +11130,12 @@
     <string name="uiTaskFactsBrowser">Przeglądarka</string>
     <string name="uiTaskFactsBudget">Budżet: %1$s</string>
     <string name="uiTaskFactsChecks">Kontrole</string>
+    <string name="uiTaskFactsChecksAfter">%1$s po %2$s</string>
+    <string name="uiTaskFactsChecksFor">%1$s od %2$s</string>
+    <string name="uiTaskFactsChecksIn">%1$s w %2$s</string>
+    <string name="uiTaskFactsChecksRead">Odczyt %1$s</string>
+    <string name="uiTaskFactsChecksStarted">Start %1$s</string>
+    <string name="uiTaskFactsChecksStartedRead">Start %2$s · odczyt %1$s</string>
     <string name="uiTaskFactsDifficulty">Trudność</string>
     <plurals name="uiTaskFactsFoldedDone">
         <item quantity="one">%1$s ukończ.</item>

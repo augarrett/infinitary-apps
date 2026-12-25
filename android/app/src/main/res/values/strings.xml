@@ -5581,6 +5581,8 @@
     <string name="recordLabelMore">More</string>
     <string name="recordLandsCare">rigor: %1$s</string>
     <string name="recordLandsMerged">merged</string>
+    <string name="recordLengthHoursMinutes">%1$sh %2$sm</string>
+    <string name="recordLengthUnderMinute">under 1m</string>
     <string name="recordLinkedFollowUp">follow-up filed: \"%2$s\" (%1$s)</string>
     <string name="recordLinkedRelated">related to \"%2$s\" (%1$s)</string>
     <string name="recordLinkedReplaces">replaces \"%2$s\" (%1$s)</string>
@@ -10107,6 +10109,7 @@
         <item quantity="other">%1$s failed</item>
     </plurals>
     <string name="taskChecksIncomplete">reading incomplete</string>
+    <string name="taskChecksMergedOutside">merged outside the app</string>
     <string name="taskChecksNeedsDecision">needs a decision</string>
     <plurals name="taskChecksNeedsDecisionCount">
         <item quantity="one">%1$s needs a decision</item>
@@ -10117,8 +10120,10 @@
         <item quantity="one">%1$s neutral</item>
         <item quantity="other">%1$s neutral</item>
     </plurals>
+    <string name="taskChecksNoPullRequest">no pull request yet</string>
     <string name="taskChecksNone">no checks</string>
     <string name="taskChecksNoneReported">none reported</string>
+    <string name="taskChecksOtherVersion">not read for this version</string>
     <string name="taskChecksOutOfDate">out of date</string>
     <plurals name="taskChecksOutOfDateCount">
         <item quantity="one">%1$s out of date</item>
@@ -10469,6 +10474,12 @@
     <string name="uiTaskFactsBrowser">Browser</string>
     <string name="uiTaskFactsBudget">Budget: %1$s</string>
     <string name="uiTaskFactsChecks">Checks</string>
+    <string name="uiTaskFactsChecksAfter">%1$s after %2$s</string>
+    <string name="uiTaskFactsChecksFor">%1$s for %2$s</string>
+    <string name="uiTaskFactsChecksIn">%1$s in %2$s</string>
+    <string name="uiTaskFactsChecksRead">Read %1$s</string>
+    <string name="uiTaskFactsChecksStarted">Started %1$s</string>
+    <string name="uiTaskFactsChecksStartedRead">Started %2$s · read %1$s</string>
     <string name="uiTaskFactsDifficulty">Difficulty</string>
     <plurals name="uiTaskFactsFoldedDone">
         <item quantity="one">%1$s done</item>

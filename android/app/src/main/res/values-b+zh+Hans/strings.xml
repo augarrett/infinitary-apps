@@ -5385,6 +5385,8 @@
     <string name="recordLabelMore">更多</string>
     <string name="recordLandsCare">把关：%1$s</string>
     <string name="recordLandsMerged">已合并</string>
+    <string name="recordLengthHoursMinutes">%1$s 小时 %2$s 分</string>
+    <string name="recordLengthUnderMinute">不到 1 分钟</string>
     <string name="recordLinkedFollowUp">已创建后续任务：“%2$s”（%1$s）</string>
     <string name="recordLinkedRelated">与“%2$s”（%1$s）相关</string>
     <string name="recordLinkedReplaces">取代“%2$s”（%1$s）</string>
@@ -9794,6 +9796,7 @@
         <item quantity="other">%1$s 项未通过</item>
     </plurals>
     <string name="taskChecksIncomplete">读取不完整</string>
+    <string name="taskChecksMergedOutside">已在应用之外合并</string>
     <string name="taskChecksNeedsDecision">需要决定</string>
     <plurals name="taskChecksNeedsDecisionCount">
         <item quantity="other">%1$s 项需要决定</item>
@@ -9802,8 +9805,10 @@
     <plurals name="taskChecksNeutralCount">
         <item quantity="other">%1$s 项中性</item>
     </plurals>
+    <string name="taskChecksNoPullRequest">还没有拉取请求</string>
     <string name="taskChecksNone">没有检查</string>
     <string name="taskChecksNoneReported">未报告任何检查</string>
+    <string name="taskChecksOtherVersion">未针对这个版本读取</string>
     <string name="taskChecksOutOfDate">已过时</string>
     <plurals name="taskChecksOutOfDateCount">
         <item quantity="other">%1$s 项已过时</item>
@@ -10141,6 +10146,12 @@
     <string name="uiTaskFactsBrowser">浏览器</string>
     <string name="uiTaskFactsBudget">预算：%1$s</string>
     <string name="uiTaskFactsChecks">检查</string>
+    <string name="uiTaskFactsChecksAfter">%1$s，历时 %2$s</string>
+    <string name="uiTaskFactsChecksFor">%1$s，已持续 %2$s</string>
+    <string name="uiTaskFactsChecksIn">%1$s，用时 %2$s</string>
+    <string name="uiTaskFactsChecksRead">%1$s 读取</string>
+    <string name="uiTaskFactsChecksStarted">%1$s 开始</string>
+    <string name="uiTaskFactsChecksStartedRead">%2$s 开始 · %1$s 读取</string>
     <string name="uiTaskFactsDifficulty">难度</string>
     <plurals name="uiTaskFactsFoldedDone">
         <item quantity="other">完成 %1$s 项</item>

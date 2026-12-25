@@ -4989,6 +4989,8 @@ recordLabelLiveValidation
 recordLabelMore		
 recordLandsCare	care	
 recordLandsMerged		
+recordLengthHoursMinutes	hours,minutes	
+recordLengthUnderMinute		
 recordLinkedFollowUp	key,title	
 recordLinkedRelated	key,title	
 recordLinkedReplaces	key,title	
@@ -9164,12 +9166,15 @@ taskChecksErrorCount	count	count
 taskChecksFailed		
 taskChecksFailedCount	count	count
 taskChecksIncomplete		
+taskChecksMergedOutside		
 taskChecksNeedsDecision		
 taskChecksNeedsDecisionCount	count	count
 taskChecksNeutral		
 taskChecksNeutralCount	count	count
+taskChecksNoPullRequest		
 taskChecksNone		
 taskChecksNoneReported		
+taskChecksOtherVersion		
 taskChecksOutOfDate		
 taskChecksOutOfDateCount	count	count
 taskChecksPassed		
@@ -9481,6 +9486,12 @@ uiTaskFactsBetweenItems
 uiTaskFactsBrowser		
 uiTaskFactsBudget	spent	
 uiTaskFactsChecks		
+uiTaskFactsChecksAfter	checks,duration	
+uiTaskFactsChecksFor	checks,duration	
+uiTaskFactsChecksIn	checks,duration	
+uiTaskFactsChecksRead	read	
+uiTaskFactsChecksStarted	started	
+uiTaskFactsChecksStartedRead	read,started	
 uiTaskFactsDifficulty		
 uiTaskFactsFoldedDone	count	count
 uiTaskFactsFoldedMore	count	count
