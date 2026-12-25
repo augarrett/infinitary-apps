@@ -5607,6 +5607,8 @@ public enum PhoneMessages {
     public static func `secretsGiveFailed`(`connection`: String, `name`: String) -> String { PhoneWords.format("secretsGiveFailed", [`connection`, `name`]) }
     public static func `secretsGiveForgetHolds`(`connections`: String) -> String { PhoneWords.format("secretsGiveForgetHolds", [`connections`]) }
     public static func `secretsGiveKeep`() -> String { PhoneWords.format("secretsGiveKeep", []) }
+    public static func `secretsGiveNoAllow`() -> String { PhoneWords.format("secretsGiveNoAllow", []) }
+    public static func `secretsGiveNoAllowUpdate`() -> String { PhoneWords.format("secretsGiveNoAllowUpdate", []) }
     public static func `secretsGiveReplaces`() -> String { PhoneWords.format("secretsGiveReplaces", []) }
     public static func `secretsGiveReplacesValue`(`variable`: String) -> String { PhoneWords.format("secretsGiveReplacesValue", [`variable`]) }
     public static func `secretsGiveSavedHeld`(`connections`: String) -> String { PhoneWords.format("secretsGiveSavedHeld", [`connections`]) }
@@ -15114,6 +15116,8 @@ extension PhoneWords {
         "secretsGiveFailed": ["connection", "name"],
         "secretsGiveForgetHolds": ["connections"],
         "secretsGiveKeep": [],
+        "secretsGiveNoAllow": [],
+        "secretsGiveNoAllowUpdate": [],
         "secretsGiveReplaces": [],
         "secretsGiveReplacesValue": ["variable"],
         "secretsGiveSavedHeld": ["connections"],

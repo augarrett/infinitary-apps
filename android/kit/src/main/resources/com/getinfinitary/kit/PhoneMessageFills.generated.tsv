@@ -5601,6 +5601,8 @@ secretsGiveConnection
 secretsGiveFailed	connection,name	
 secretsGiveForgetHolds	connections	
 secretsGiveKeep		
+secretsGiveNoAllow		
+secretsGiveNoAllowUpdate		
 secretsGiveReplaces		
 secretsGiveReplacesValue	variable	
 secretsGiveSavedHeld	connections	
