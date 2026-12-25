@@ -1,6 +1,6 @@
 import { dirname, join, resolve } from "node:path";
 import type { Card } from "@shared/cards";
-import type { Said } from "@shared/i18n/said";
+import { type Said, said } from "@shared/i18n/said";
 import type { SecretsInstall } from "@shared/secrets";
 import type { CoreEventSink } from "../events";
 import type { HostCapabilities } from "../host";
@@ -12,6 +12,7 @@ import type { LinuxPackage } from "../update/releaseBuilds";
 import type { SecretAskEnded } from "./asks";
 import { type SecretBringEnded, SecretBrings } from "./bring";
 import { secretChangeLine } from "./fromAWindow";
+import type { GiveConnections, SecretGiveEnded } from "./give";
 import { ProtectedSecrets } from "./protected";
 import type { WorkingCopy } from "./recipient";
 import { recoverSeal } from "./recoverSeal";
@@ -64,6 +65,7 @@ type SecretsSupervisor = {
     secretsUseEnded(task: string, receipt: EndedUseReceipt, restarted?: boolean): void;
     secretsAskEnded(task: string | null, ended: SecretAskEnded): void;
     secretsBringEnded(task: string, ended: SecretBringEnded): void;
+    secretsGiveEnded(task: string | null, ended: SecretGiveEnded): void;
   };
   hostOps: {
     setSecretsDecision(
@@ -139,6 +141,9 @@ export function startSecrets(options: {
   controller?: (device: string) => boolean;
   /** A paired device's name, for the feed line a change from its window adds. */
   computerName?: (device: string) => string | undefined;
+  /** The connections a kept secret can be handed to (docs/secrets.md, "Handing a kept secret to a connection"). */
+  connections?: GiveConnections;
+  listening?: (connection: string) => string[];
   /** Puts a line in the feed. */
   note?: (line: Said) => void;
 }): { secrets: SecretsSettings; secretBrings: SecretBrings } {
@@ -168,6 +173,8 @@ export function startSecrets(options: {
                 : {}),
               initialize,
               standing: () => options.alwaysOff?.() !== true,
+              copiesReplaced: (refs) =>
+                void options.connections?.restart(refs).catch(() => undefined),
             }),
           ...(seal
             ? {
@@ -197,6 +204,10 @@ export function startSecrets(options: {
       supervisor.steer.secretsUseEnded(task, receipt, restarted),
     ...(host ? { asksFile: join(userData, "secret-asks.json") } : {}),
     asked: (task, ended) => supervisor.steer.secretsAskEnded(task, ended),
+    connections: () => options.connections,
+    ...(options.listening ? { listening: options.listening } : {}),
+    gave: (task, ended) => supervisor.steer.secretsGiveEnded(task, ended),
+    notGiven: (name, connection) => options.note?.(said("secretsGiveFailed", { name, connection })),
     taskOpen,
     taskClosedSince: (task, since) => tasks.closedSince(task, since),
     taskTitle,

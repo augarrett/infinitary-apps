@@ -68,6 +68,7 @@ import {
 } from "./requests";
 import { SavedTaskUses } from "./savedTaskUses";
 import { SecretCopies } from "./secretCopies";
+import { detachCopies, replaceCopies } from "./secretGiveCopies";
 import { checkSignedUses } from "./signedUses";
 import { type TaskUse, type TaskUseSecret, TaskUses } from "./taskUses";
 import {
@@ -117,6 +118,8 @@ export type ProtectedSecretsOptions = {
    * one applies to nothing. Absent, it applies.
    */
   standing?: () => boolean;
+  /** The connection copies a replaced secret was written into (`replaceCopies`); it returns at once, inside the write. */
+  copiesReplaced?: (refs: readonly string[]) => void;
   /**
    * Create the root key when nothing was ever sealed here. Only the trusted
    * controller's first Add sets it; an ordinary start never creates custody.
@@ -244,6 +247,7 @@ export class ProtectedSecrets implements SecretsBackend {
       current: () => this.custodyCurrent(),
       authorizationCurrent: (materialEpoch, authorityRevision) =>
         this.authorizationCurrent(materialEpoch, authorityRevision),
+      writes: (ref) => this.secretWrites.get(ref) ?? 0,
       standing: () => this.standing(),
     });
     this.sealing = new RecoverySealing(ready, {
@@ -1532,15 +1536,30 @@ export class ProtectedSecrets implements SecretsBackend {
           options.expectedRevision !== (previous?.revision ?? null))
       )
         return undefined;
+      const vault = this.ready?.vault;
+      // A copy is of the version its give opened, never of one replaced since.
+      const { source } = options;
+      if (source && (await vault?.entry(source.ref))?.version !== source.version) return undefined;
       // Invalidate already-prepared uses even if a remove/add would reuse a version number.
       this.materialEpoch += 1;
-      this.secretWrites.set(ref, (this.secretWrites.get(ref) ?? 0) + 1);
+      this.wrote(ref);
       this.endReadAccess();
       // Only this secret leaves the allowances naming it; another secret's write, such as a sign-in renewing its token, leaves them.
       this.taskUses.end({ ref });
       await this.saveTaskUses();
-      return this.ready?.vault.put(ref, label, value, options);
+      if (!vault) return undefined;
+      // A secret kept anew under a forgotten one's reference is another secret.
+      if (!previous && !(await detachCopies(vault, ref))) return undefined;
+      const saved = await vault.put(ref, label, value, options);
+      const copies = previous ? await replaceCopies(vault, saved, value) : [];
+      for (const copy of copies) this.wrote(copy);
+      if (copies.length > 0) this.options.copiesReplaced?.(copies);
+      return saved;
     });
+  }
+
+  private wrote(ref: string): void {
+    this.secretWrites.set(ref, (this.secretWrites.get(ref) ?? 0) + 1);
   }
 
   async forgetSecret(
@@ -1557,7 +1576,7 @@ export class ProtectedSecrets implements SecretsBackend {
       )
         return false;
       this.materialEpoch += 1;
-      this.secretWrites.set(ref, (this.secretWrites.get(ref) ?? 0) + 1);
+      this.wrote(ref);
       this.endReadAccess();
       this.taskUses.end({ ref });
       await this.saveTaskUses();

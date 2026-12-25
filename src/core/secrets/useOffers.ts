@@ -1,4 +1,5 @@
 import type { Card } from "@shared/cards";
+import { SECRET_GIVE_WORDS } from "@shared/secretGive";
 import { secretName as nameOf } from "@shared/secretNames";
 import {
   SECRET_APPROVAL_CARD_WORDS,
@@ -18,6 +19,7 @@ import {
   secretAskOf,
   secretRowsBody,
 } from "./approvalCard";
+import { secretGiveBody } from "./giveCard";
 import type { SecretOffers } from "./offers";
 import type { ProtectedSecrets } from "./protected";
 import { receiptView } from "./receiptView";
@@ -301,6 +303,7 @@ export class SecretUseOffers {
     // use as eligible: a task's ask, here or on a computer that runs a covered
     // run in place, under no saved rule.
     const forTask = owner.protected.describe(request)?.forTask !== undefined;
+    const give = owner.protected.describeBrokered(request)?.facts.give;
     const actions = answersForUse({
       owner,
       request,
@@ -310,8 +313,33 @@ export class SecretUseOffers {
       now,
       say,
       reoffer: (message) => this.drawCard(owner, card, message),
-      offers: { where, short: use.shortReadEligible, forTask, always: !options.alwaysOff?.() },
+      offers: {
+        where,
+        short: use.shortReadEligible,
+        forTask,
+        always: !options.alwaysOff?.(),
+        give: !!give,
+      },
     });
+    if (give) {
+      this.raise(
+        card,
+        SECRET_GIVE_WORDS.title(names[0] ?? "", give.connection),
+        secretGiveBody(
+          use,
+          give,
+          ask,
+          identities,
+          notice,
+          where,
+          secretApprovers(owner.protected),
+          noPassword,
+        ),
+        actions,
+        requesters.first(request),
+      );
+      return;
+    }
     this.raise(
       card,
       ask.run.kind === "program"

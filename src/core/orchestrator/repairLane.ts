@@ -125,6 +125,7 @@ export const OWN_WORK_ROWS: ReadonlySet<WakeFacts["kind"]> = new Set<WakeFacts["
   "secrets-use-ended",
   "secrets-ask-ended",
   "secrets-bring-ended",
+  "secrets-give-ended",
   "program-bound",
   "program-ended",
   "browser-returned",

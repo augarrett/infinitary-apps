@@ -4,6 +4,7 @@ import {
   type BrokeredUse,
   type BrokerFacts,
   brokerInputDigest,
+  NothingChanged,
   type SecretBroker,
 } from "./brokers";
 import { canonical, sha256 } from "./custody";
@@ -62,6 +63,8 @@ export class BrokeredUses {
       readAccess: ReadAccess;
       current: () => Promise<boolean>;
       authorizationCurrent: (materialEpoch: number, authorityRevision: number) => boolean;
+      /** How often this secret was written or removed. */
+      writes: (ref: string) => number;
       /** Whether Always allowed applies now (`ProtectedSecretsOptions.standing`). */
       standing: () => boolean;
     },
@@ -109,11 +112,14 @@ export class BrokeredUses {
     if (!prepared) return undefined;
     const facts = structuredClone(prepared.facts);
     const refs = [...new Set(Object.values(facts.secrets))].sort();
+    const writes = () => refs.map((ref) => this.host.writes(ref)).join();
+    const written = writes();
     const entries: VaultEntry[] = [];
     for (const ref of refs) {
       const entry = await ready.vault.entry(ref);
       // A registered app service may use hidden credentials; registration alone is not approval.
-      if (!entry) {
+      // A hand-over copies only a secret the crew's catalog lists.
+      if (!entry || (adapter.handsOver && !entry.discoverable)) {
         await prepared.dispose?.();
         return undefined;
       }
@@ -144,9 +150,11 @@ export class BrokeredUses {
         : adapter.givenWithProgram === true && entries.every((entry) => entry.forProgram === true)
           ? "given"
           : undefined;
-    const evaluation: Evaluation = consent
-      ? { effect: "allow", matched: [] }
-      : ready.authority.evaluate(refs, operation, this.host.standing());
+    const evaluate = () => ready.authority.evaluate(refs, operation, this.host.standing());
+    const saved: Evaluation = consent ? { effect: "allow", matched: [] } : evaluate();
+    // Always allowed lets a secret into runs of the crew's, never into a connection for good.
+    const evaluation: Evaluation =
+      adapter.handsOver && saved.effect === "allow" ? { effect: "ask", matched: [] } : saved;
     const versions = entries.map(({ ref, version, revision }) => ({ ref, version, revision }));
     const key = sha256(
       canonical({
@@ -158,7 +166,11 @@ export class BrokeredUses {
     );
     const digest = sha256(canonical({ key, request }));
     const shortReadEligible =
-      !consent && facts.read && evaluation.effect === "ask" && evaluation.matched.length === 0;
+      !adapter.handsOver &&
+      !consent &&
+      facts.read &&
+      evaluation.effect === "ask" &&
+      evaluation.matched.length === 0;
     const permission = shortReadEligible ? this.host.readAccess.find(key) : undefined;
     const kept: KeptBroker = {
       key,
@@ -210,13 +222,20 @@ export class BrokeredUses {
       ended = true;
       await ready.journal.append({ kind: "ended", request, state });
     };
+    // A give waits for the captain however long, so another secret's save or an
+    // unrelated decision must not end it; its own secret's write, or a Never, does.
+    const handOver = () =>
+      !this.host.stopped() && writes() === written && evaluate().effect !== "never";
     const authorized = () =>
-      this.host.authorizationCurrent(epoch, authority.revision) &&
-      (kept.permission === undefined ||
-        (kept.permissionEpoch === this.host.readEpoch() &&
-          this.host.now() < (kept.permissionExpires ?? 0)));
+      adapter.handsOver
+        ? handOver()
+        : this.host.authorizationCurrent(epoch, authority.revision) &&
+          (kept.permission === undefined ||
+            (kept.permissionEpoch === this.host.readEpoch() &&
+              this.host.now() < (kept.permissionExpires ?? 0)));
     const current = async () => {
-      if (!(await this.host.current()) || !authorized()) return false;
+      if (!(await this.host.current()) || !authorized() || prepared.stands?.() === false)
+        return false;
       for (const { ref, version, revision } of versions) {
         const entry = await ready.vault.entry(ref);
         if (!authorized() || !entry || entry.version !== version || entry.revision !== revision)
@@ -261,15 +280,19 @@ export class BrokeredUses {
             return { state: "invalidated" };
           }
           began?.();
-          const result = await prepared.run(values);
+          const result = await prepared.run(
+            values,
+            Object.fromEntries(versions.map(({ ref, version }) => [ref, version])),
+          );
           // A response object belongs only to the registered consumer. It never enters the journal.
-          this.brokerResults.set(request, result);
+          if (!adapter.handsOver) this.brokerResults.set(request, result);
           ended = true;
           await ready.journal.append({ kind: "completed", request }).catch(() => {});
           return { completed: true };
-        } catch {
-          await end("unknown").catch(() => {});
-          return { state: "unknown" };
+        } catch (error) {
+          const state = error instanceof NothingChanged ? "unavailable" : "unknown";
+          await end(state).catch(() => {});
+          return { state };
         } finally {
           for (const value of Object.values(values)) value.fill(0);
         }
