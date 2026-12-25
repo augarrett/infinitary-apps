@@ -241,7 +241,7 @@ export type NoticeFacts =
       /** Why it did not finish, as its timeline says. */
       reason: string;
       by: "captain" | "firstmate";
-      /** The app asked it because the standing directions stopped allowing `from` (`ComputerMove.hours`). */
+      /** The app asked it because `from`'s own work hours ended (`ComputerMove.hours`). */
       hours?: true;
       /** The card whose captain choice asked the move (`ComputerMove.card`). */
       card?: string;
