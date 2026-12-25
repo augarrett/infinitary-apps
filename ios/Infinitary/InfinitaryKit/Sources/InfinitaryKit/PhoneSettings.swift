@@ -309,9 +309,7 @@ import Observation
     public func pressAdded(_ book: String, _ press: PhoneRunbooksPage.Press) async {
         await change(book) {
             switch press.kind {
-            case .update:
-                let answer = try await self.session.request(.addedUpdate, args: [press.id], as: UpdateAnswer.self)
-                if answer.went == "refused" { self.problem = press.refused }
+            case .update: break
             case .turnOn: _ = try await self.session.request(.addedTurnOn, args: [press.id], as: PhoneJSON.self)
             case .remove: _ = try await self.session.request(.runbookRemove, args: [press.id], as: PhoneJSON.self)
             }
