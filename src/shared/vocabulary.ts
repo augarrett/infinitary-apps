@@ -178,12 +178,33 @@ export const CHECK_WORDS: Words<NonNullable<TaskDeliveryView["ci"]>> = {
   merged: "merged outside the app",
 };
 
+/**
+ * `CHECK_WORDS` as facts a person's window words in its own language, for
+ * checks known by their one state. The English constants stay as the crew
+ * reads them.
+ */
+export const CHECK_SAID: Readonly<Record<NonNullable<TaskDeliveryView["ci"]>, SaidPart>> = {
+  green: saidPart("taskChecksPassed"),
+  red: saidPart("taskChecksFailed"),
+  pending: saidPart("taskChecksRunning"),
+  "no-pr": saidPart("taskChecksNoPullRequest"),
+  merged: saidPart("taskChecksMergedOutside"),
+};
+
 /** What the checks say of a run started by hand, by its state (INF-594). */
 export const RUN_CHECK_WORDS: Words<RunChecks["state"]> = {
   running: CHECK_WORDS.pending,
   passed: CHECK_WORDS.green,
   failed: CHECK_WORDS.red,
   cancelled: "cancelled",
+};
+
+/** `RUN_CHECK_WORDS` as facts a person's window words in its own language. */
+export const RUN_CHECK_SAID: Readonly<Record<RunChecks["state"], SaidPart>> = {
+  running: CHECK_SAID.pending,
+  passed: CHECK_SAID.green,
+  failed: CHECK_SAID.red,
+  cancelled: saidPart("taskChecksCancelled"),
 };
 
 /**
@@ -197,6 +218,7 @@ export const RUN_WATCH_WORDS = {
 } as const;
 
 export const CHECKS_NOT_READ_WORDS = "not read yet";
+export const CHECKS_NOT_READ_SAID: SaidPart = saidPart("settleChecksNotRead");
 
 /**
  * The merge card's Batch check cell (INF-3208): a change's place in its
