@@ -9882,6 +9882,7 @@ uiTaskPriorityHigh
 uiTaskPriorityLow		
 uiTaskPriorityNormal		
 uiTaskPriorityUrgent		
+uiTaskResourceGraphics	percent	
 uiTaskResourceMemoryGb	size	
 uiTaskResourceMemoryMb	size	
 uiTaskResourceRun		
