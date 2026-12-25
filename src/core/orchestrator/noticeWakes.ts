@@ -808,7 +808,7 @@ function renderMoveUnfinished(
   const what = `[fm-op] task ${facts.task.key} "${facts.task.title}" did not move from ${facts.from} to ${facts.to}: ${facts.reason.replace(/[.\s]+$/, "")}. It stays on ${facts.from} with its work and conversation, and nothing of it moved.`;
   // i18n-exempt: a wake served to the first mate, never shown to a person
   if (facts.hours)
-    return `${what} The app asked for it itself, because the standing directions no longer allow the task on ${facts.from}; at the next quarter hour it asks again, moving or pausing the task, so nothing is owed to the captain unless they ask about it.`;
+    return `${what} The app asked for it itself, because the hours ${facts.from} takes work the app places have ended; at the next quarter hour it asks again, moving or pausing the task, so nothing is owed to the captain unless they ask about it.`;
   // i18n-exempt: a wake served to the first mate, never shown to a person
   const where = facts.card
     ? `The captain asked for it on card ${facts.card}: answer once in that card's thread, with ${seatTool("emit_card")} id ${facts.card} and reply.`

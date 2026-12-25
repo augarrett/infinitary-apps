@@ -19,7 +19,7 @@ import {
   crewmateTempDir,
 } from "../paths";
 import { errorText } from "../personal/errorText";
-import { type ComputerSaid, hoursMoveLine } from "../placed/hoursEnd";
+import { type ComputerSaid, hoursMoveAskedLine, hoursMovedLine } from "../placed/hoursEnd";
 import { MovedPlaces } from "../placed/movedPlaces";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -220,11 +220,8 @@ export class ComputerMoves {
     leaveBehind = false,
     /** The card whose captain choice asked it (`ComputerMove.card`). */
     card?: string,
-    /**
-     * The app asks it because the standing directions stopped allowing the
-     * computer it runs on (`ComputerMove.hours`), quoting the direction.
-     */
-    hours?: { direction?: string; workHours?: true },
+    /** The app asks it because the work hours of the computer it runs on ended (`ComputerMove.hours`). */
+    hours?: { workHours: true },
   ): Promise<{ ok: boolean; text: string }> {
     const record = this.options.tasks.get(taskId) ?? this.options.tasks.resolve(taskId);
     if (!record) return { ok: false, text: `Unknown task "${taskId}".` };
@@ -317,12 +314,7 @@ export class ComputerMoves {
       },
       hours
         ? {
-            ...hoursMoveLine(
-              hours,
-              computerSaid(from, fromName),
-              computerSaid(to, toName),
-              "asked",
-            ),
+            ...hoursMoveAskedLine(computerSaid(from, fromName), computerSaid(to, toName)),
             actor: "host",
             feed: true,
           }
@@ -749,11 +741,10 @@ export class ComputerMoves {
         ...(move.hours && !away
           ? {
               actor: "host" as const,
-              ...hoursMoveLine(
+              ...hoursMovedLine(
                 move.hours,
                 computerSaid(move.from, fromName),
                 computerSaid(move.to, toName),
-                "moved",
               ),
             }
           : {

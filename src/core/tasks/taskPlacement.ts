@@ -158,9 +158,10 @@ export class TaskPlacement {
       let shape = withShapeKey(record.shape, "computer_move", move ?? undefined);
       if (move || cancel) shape = withShapeKey(shape, "move_cancel", cancel);
       // Cancelling a move the app asked for the hours keeps the task where it
-      // is, as the captain's keep does: the hours never move or pause it again.
+      // is until it closes, as Start now does: without this mark the next look
+      // at its computer's hours would ask the same move again.
       if (cancelled && record.shape?.computer_move?.hours)
-        shape = withShapeKey(shape, "hours_watch", undefined);
+        shape = withShapeKey(shape, "hours_watch", { startNow: true });
       this.writer.patch(id, { shape, updatedAt: at });
       if (line)
         this.writer.addEvent({
@@ -408,7 +409,7 @@ export class TaskPlacement {
         ]);
       // What this Mac brought home was the computer it left: the next one's starts afresh.
       shape = withShapeKey(shape, "home_copy", undefined);
-      // A move the app asked for the hours keeps watching, unpaused there;
+      // A move the app asked for the hours keeps its mark, unpaused there;
       // one the captain asked names the computer, so the hours never move it.
       const watch = record.shape?.hours_watch;
       const { paused: _left, ...unpaused } = watch ?? {};
@@ -443,10 +444,10 @@ export class TaskPlacement {
   }
 
   /**
-   * The end of a direction's hours watched for a started Automatic task
-   * (`WorkShape.hours_watch`, docs/helper.md, "When the hours in a
-   * direction end"), null to stop watching, with one Activity and feed
-   * line in the app's words when given.
+   * What the app keeps of a started Automatic task for its computer's own
+   * work hours (`WorkShape.hours_watch`, docs/helper/computer-work-hours.md),
+   * null for nothing, with one Activity and feed line in the app's words
+   * when given.
    */
   setHoursWatch(id: string, watch: HoursWatch | null, line?: { text: string; said: Said }): void {
     const at = this.writer.now();

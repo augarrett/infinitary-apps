@@ -473,19 +473,19 @@ export const MOVE_CROSSING = {
     },
   },
   computerChoice: {
-    store: "The captain's keep in line, and the hours a direction gives the computer",
+    store: "The captain's keep in line, and what the app keeps for the computer's work hours",
     where: { record: ["line_kept", "hours_watch"] },
     computer: {
       staysBehind:
-        "each names the computer it was given for, so it no longer applies where the task lands; a move asked for the hours keeps its watch",
+        "each names the computer it was given for, so it no longer applies where the task lands; a move asked for the hours keeps its mark",
     },
     home: {
       staysBehind:
-        "each names the computer it was given for, so it no longer applies where the task lands; a move asked for the hours keeps its watch",
+        "each names the computer it was given for, so it no longer applies where the task lands; a move asked for the hours keeps its mark",
     },
     away: {
       staysBehind:
-        "each names the computer it was given for, so it no longer applies where the task lands; a move asked for the hours keeps its watch",
+        "each names the computer it was given for, so it no longer applies where the task lands; a move asked for the hours keeps its mark",
     },
   },
 } as const satisfies Record<string, CrossingRow>;
