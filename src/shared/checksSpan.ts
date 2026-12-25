@@ -91,20 +91,28 @@ export function runChecksSpanOf(run: RunChecks): ChecksSpan | null {
   return { startedAt, finishedAt, joint: run.state === "passed" ? "in" : "after" };
 }
 
-export function checksDuration(ms: number): string {
+/** How long checks ran, in whole minutes: hours only once there is one, null under a minute. */
+export function checksLength(ms: number): { hours?: number; minutes: number } | null {
   const minutes = Math.floor(Math.max(0, ms) / 60_000);
-  if (minutes < 1) return "under 1m";
-  if (minutes < 60) return `${minutes}m`;
-  return `${Math.floor(minutes / 60)}h ${String(minutes % 60).padStart(2, "0")}m`;
+  if (minutes < 1) return null;
+  if (minutes < 60) return { minutes };
+  return { hours: Math.floor(minutes / 60), minutes: minutes % 60 };
 }
 
-/** The span alone, `after 9m`: a narrow row cuts the state's words and keeps this whole. */
-export function checksSpanTime(span: ChecksSpan, now: number): string {
-  return `${span.joint} ${checksDuration((span.finishedAt ?? now) - span.startedAt)}`;
+/**
+ * How long checks ran, in the English a merge card's strip and the crew
+ * read. The window words it in its language (`checksTimed`,
+ * design/core/checksWords.ts).
+ */
+export function checksDuration(ms: number): string {
+  const length = checksLength(ms);
+  if (!length) return "under 1m";
+  if (length.hours === undefined) return `${length.minutes}m`;
+  return `${length.hours}h ${String(length.minutes).padStart(2, "0")}m`;
 }
 
 export function checksSpanWords(words: string, span: ChecksSpan, now: number): string {
-  return `${words} ${checksSpanTime(span, now)}`;
+  return `${words} ${span.joint} ${checksDuration((span.finishedAt ?? now) - span.startedAt)}`;
 }
 
 /**
