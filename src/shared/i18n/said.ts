@@ -96,7 +96,7 @@ function numbered(parts: readonly SaidPart[]): NonNullable<SaidPart["a"]> {
  * Each numbered part's words in the reader's language (`numbered`), or
  * undefined when there are none or any is one this catalog cannot word.
  */
-function wordNumbered(fills: SaidPart["a"]): string[] | undefined {
+function wordNumbered(fills: Said["a"]): string[] | undefined {
   const given = fills ?? {};
   const items: string[] = [];
   for (let at = 0; given[String(at)] !== undefined; at++) {
@@ -114,7 +114,7 @@ function wordNumbered(fills: SaidPart["a"]): string[] | undefined {
 }
 
 /** A list fill in the reader's language, or undefined when it is empty or any of its items is not one this catalog words. */
-function wordList(fills: SaidPart["a"]): string | undefined {
+function wordList(fills: Said["a"]): string | undefined {
   const items = wordNumbered(fills);
   return items && formatList(items);
 }
@@ -141,7 +141,7 @@ export function saidTally(parts: readonly SaidPart[]): SaidPart {
 }
 
 /** A tally fill in the reader's language, or undefined when it is empty or any of its messages is one this catalog cannot word. */
-function wordTally(fills: SaidPart["a"]): string | undefined {
+function wordTally(fills: Said["a"]): string | undefined {
   return wordNumbered(fills)?.join(" · ");
 }
 
@@ -188,6 +188,10 @@ export function wordSaid(fact: Said | SaidPart): string | undefined {
     const words = fact.a?.[currentLanguage()] ?? fact.a?.[SOURCE_LANGUAGE];
     return typeof words === "string" ? words : undefined;
   }
+  // A list or a tally can stand as the whole fact, such as a checks reading's
+  // counts, as well as fill a blank.
+  if (fact.m === SAID_LIST) return wordList(fact.a);
+  if (fact.m === SAID_TALLY) return wordTally(fact.a);
   if (!isMessage(fact.m)) return undefined;
   const given = fact.a ?? {};
   const input: Record<string, string | number> = {};
