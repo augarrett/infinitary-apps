@@ -6315,6 +6315,8 @@
     <string name="recordLabelMore">المزيد</string>
     <string name="recordLandsCare">العناية: %1$s</string>
     <string name="recordLandsMerged">دُمج</string>
+    <string name="recordLengthHoursMinutes">%1$s س %2$s د</string>
+    <string name="recordLengthUnderMinute">أقل من 1 د</string>
     <string name="recordLinkedFollowUp">أُنشئت مهمة لاحقة: «%2$s» (%1$s)</string>
     <string name="recordLinkedRelated">مرتبطة بـ «%2$s» (%1$s)</string>
     <string name="recordLinkedReplaces">تحل محل «%2$s» (%1$s)</string>
@@ -11269,6 +11271,7 @@
         <item quantity="other">فشلت: %1$s</item>
     </plurals>
     <string name="taskChecksIncomplete">القراءة غير مكتملة</string>
+    <string name="taskChecksMergedOutside">دُمج خارج التطبيق</string>
     <string name="taskChecksNeedsDecision">يحتاج إلى قرار</string>
     <plurals name="taskChecksNeedsDecisionCount">
         <item quantity="zero">يحتاج إلى قرار: %1$s</item>
@@ -11287,8 +11290,10 @@
         <item quantity="many">محايد: %1$s</item>
         <item quantity="other">محايد: %1$s</item>
     </plurals>
+    <string name="taskChecksNoPullRequest">لا يوجد طلب سحب بعد</string>
     <string name="taskChecksNone">لا فحوصات</string>
     <string name="taskChecksNoneReported">لم يُبلَّغ عن شيء</string>
+    <string name="taskChecksOtherVersion">لم تُقرأ لهذه النسخة</string>
     <string name="taskChecksOutOfDate">قديم</string>
     <plurals name="taskChecksOutOfDateCount">
         <item quantity="zero">قديم: %1$s</item>
@@ -11691,6 +11696,12 @@
     <string name="uiTaskFactsBrowser">المتصفح</string>
     <string name="uiTaskFactsBudget">الميزانية: %1$s</string>
     <string name="uiTaskFactsChecks">الفحوصات</string>
+    <string name="uiTaskFactsChecksAfter">%1$s بعد %2$s</string>
+    <string name="uiTaskFactsChecksFor">%1$s منذ %2$s</string>
+    <string name="uiTaskFactsChecksIn">%1$s خلال %2$s</string>
+    <string name="uiTaskFactsChecksRead">القراءة %1$s</string>
+    <string name="uiTaskFactsChecksStarted">البدء %1$s</string>
+    <string name="uiTaskFactsChecksStartedRead">البدء %2$s · القراءة %1$s</string>
     <string name="uiTaskFactsDifficulty">الصعوبة</string>
     <plurals name="uiTaskFactsFoldedDone">
         <item quantity="zero">تم: %1$s</item>

@@ -4945,6 +4945,8 @@ public enum PhoneMessages {
     public static func `recordLabelMore`() -> String { PhoneWords.format("recordLabelMore", []) }
     public static func `recordLandsCare`(`care`: String) -> String { PhoneWords.format("recordLandsCare", [`care`]) }
     public static func `recordLandsMerged`() -> String { PhoneWords.format("recordLandsMerged", []) }
+    public static func `recordLengthHoursMinutes`(`hours`: String, `minutes`: String) -> String { PhoneWords.format("recordLengthHoursMinutes", [`hours`, `minutes`]) }
+    public static func `recordLengthUnderMinute`() -> String { PhoneWords.format("recordLengthUnderMinute", []) }
     public static func `recordLinkedFollowUp`(`key`: String, `title`: String) -> String { PhoneWords.format("recordLinkedFollowUp", [`key`, `title`]) }
     public static func `recordLinkedRelated`(`key`: String, `title`: String) -> String { PhoneWords.format("recordLinkedRelated", [`key`, `title`]) }
     public static func `recordLinkedReplaces`(`key`: String, `title`: String) -> String { PhoneWords.format("recordLinkedReplaces", [`key`, `title`]) }
@@ -9080,12 +9082,15 @@ public enum PhoneMessages {
     public static func `taskChecksFailed`() -> String { PhoneWords.format("taskChecksFailed", []) }
     public static func `taskChecksFailedCount`(`count`: Int) -> String { PhoneWords.format("taskChecksFailedCount", [`count`]) }
     public static func `taskChecksIncomplete`() -> String { PhoneWords.format("taskChecksIncomplete", []) }
+    public static func `taskChecksMergedOutside`() -> String { PhoneWords.format("taskChecksMergedOutside", []) }
     public static func `taskChecksNeedsDecision`() -> String { PhoneWords.format("taskChecksNeedsDecision", []) }
     public static func `taskChecksNeedsDecisionCount`(`count`: Int) -> String { PhoneWords.format("taskChecksNeedsDecisionCount", [`count`]) }
     public static func `taskChecksNeutral`() -> String { PhoneWords.format("taskChecksNeutral", []) }
     public static func `taskChecksNeutralCount`(`count`: Int) -> String { PhoneWords.format("taskChecksNeutralCount", [`count`]) }
+    public static func `taskChecksNoPullRequest`() -> String { PhoneWords.format("taskChecksNoPullRequest", []) }
     public static func `taskChecksNone`() -> String { PhoneWords.format("taskChecksNone", []) }
     public static func `taskChecksNoneReported`() -> String { PhoneWords.format("taskChecksNoneReported", []) }
+    public static func `taskChecksOtherVersion`() -> String { PhoneWords.format("taskChecksOtherVersion", []) }
     public static func `taskChecksOutOfDate`() -> String { PhoneWords.format("taskChecksOutOfDate", []) }
     public static func `taskChecksOutOfDateCount`(`count`: Int) -> String { PhoneWords.format("taskChecksOutOfDateCount", [`count`]) }
     public static func `taskChecksPassed`() -> String { PhoneWords.format("taskChecksPassed", []) }
@@ -9397,6 +9402,12 @@ public enum PhoneMessages {
     public static func `uiTaskFactsBrowser`() -> String { PhoneWords.format("uiTaskFactsBrowser", []) }
     public static func `uiTaskFactsBudget`(`spent`: String) -> String { PhoneWords.format("uiTaskFactsBudget", [`spent`]) }
     public static func `uiTaskFactsChecks`() -> String { PhoneWords.format("uiTaskFactsChecks", []) }
+    public static func `uiTaskFactsChecksAfter`(`checks`: String, `duration`: String) -> String { PhoneWords.format("uiTaskFactsChecksAfter", [`checks`, `duration`]) }
+    public static func `uiTaskFactsChecksFor`(`checks`: String, `duration`: String) -> String { PhoneWords.format("uiTaskFactsChecksFor", [`checks`, `duration`]) }
+    public static func `uiTaskFactsChecksIn`(`checks`: String, `duration`: String) -> String { PhoneWords.format("uiTaskFactsChecksIn", [`checks`, `duration`]) }
+    public static func `uiTaskFactsChecksRead`(`read`: String) -> String { PhoneWords.format("uiTaskFactsChecksRead", [`read`]) }
+    public static func `uiTaskFactsChecksStarted`(`started`: String) -> String { PhoneWords.format("uiTaskFactsChecksStarted", [`started`]) }
+    public static func `uiTaskFactsChecksStartedRead`(`read`: String, `started`: String) -> String { PhoneWords.format("uiTaskFactsChecksStartedRead", [`read`, `started`]) }
     public static func `uiTaskFactsDifficulty`() -> String { PhoneWords.format("uiTaskFactsDifficulty", []) }
     public static func `uiTaskFactsFoldedDone`(`count`: Int) -> String { PhoneWords.format("uiTaskFactsFoldedDone", [`count`]) }
     public static func `uiTaskFactsFoldedMore`(`count`: Int) -> String { PhoneWords.format("uiTaskFactsFoldedMore", [`count`]) }
@@ -14583,6 +14594,8 @@ extension PhoneWords {
         "recordLabelMore": [],
         "recordLandsCare": ["care"],
         "recordLandsMerged": [],
+        "recordLengthHoursMinutes": ["hours", "minutes"],
+        "recordLengthUnderMinute": [],
         "recordLinkedFollowUp": ["key", "title"],
         "recordLinkedRelated": ["key", "title"],
         "recordLinkedReplaces": ["key", "title"],
@@ -18718,12 +18731,15 @@ extension PhoneWords {
         "taskChecksFailed": [],
         "taskChecksFailedCount": ["count"],
         "taskChecksIncomplete": [],
+        "taskChecksMergedOutside": [],
         "taskChecksNeedsDecision": [],
         "taskChecksNeedsDecisionCount": ["count"],
         "taskChecksNeutral": [],
         "taskChecksNeutralCount": ["count"],
+        "taskChecksNoPullRequest": [],
         "taskChecksNone": [],
         "taskChecksNoneReported": [],
+        "taskChecksOtherVersion": [],
         "taskChecksOutOfDate": [],
         "taskChecksOutOfDateCount": ["count"],
         "taskChecksPassed": [],
@@ -19035,6 +19051,12 @@ extension PhoneWords {
         "uiTaskFactsBrowser": [],
         "uiTaskFactsBudget": ["spent"],
         "uiTaskFactsChecks": [],
+        "uiTaskFactsChecksAfter": ["checks", "duration"],
+        "uiTaskFactsChecksFor": ["checks", "duration"],
+        "uiTaskFactsChecksIn": ["checks", "duration"],
+        "uiTaskFactsChecksRead": ["read"],
+        "uiTaskFactsChecksStarted": ["started"],
+        "uiTaskFactsChecksStartedRead": ["read", "started"],
         "uiTaskFactsDifficulty": [],
         "uiTaskFactsFoldedDone": ["count"],
         "uiTaskFactsFoldedMore": ["count"],

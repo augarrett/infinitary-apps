@@ -143744,6 +143744,78 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `merged`;
   }
+  function recordLengthHoursMinutes(input2) {
+    const hours = input2.hours;
+    const minutes = input2.minutes;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${hours} س ${minutes} د`;
+      case "cs":
+        return `${hours} h ${minutes} min`;
+      case "de":
+        return `${hours} Std. ${minutes} Min.`;
+      case "es":
+        return `${hours} h ${minutes} min`;
+      case "fr":
+        return `${hours} h ${minutes} min`;
+      case "ja":
+        return `${hours}時間${minutes}分`;
+      case "ko":
+        return `${hours}시간 ${minutes}분`;
+      case "pl":
+        return `${hours} godz. ${minutes} min`;
+      case "pt-BR":
+        return `${hours} h ${minutes} min`;
+      case "ru":
+        return `${hours} ч ${minutes} мин`;
+      case "vi":
+        return `${hours} g ${minutes} ph`;
+      case "zh-Hans":
+        return `${hours} 小时 ${minutes} 分`;
+      case "zh-Hant":
+        return `${hours} 小時 ${minutes} 分`;
+      case "en-XA":
+        return `[${hours}ĥ ${minutes}ɱ ~]`;
+      case "ar-XB":
+        return `${hours}‮h ‬${minutes}‮m‬`;
+    }
+    return `${hours}h ${minutes}m`;
+  }
+  function recordLengthUnderMinute() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أقل من 1 د`;
+      case "cs":
+        return `méně než 1 min`;
+      case "de":
+        return `unter 1 Min.`;
+      case "es":
+        return `menos de 1 min`;
+      case "fr":
+        return `moins d’1 min`;
+      case "ja":
+        return `1分未満`;
+      case "ko":
+        return `1분 미만`;
+      case "pl":
+        return `poniżej 1 min`;
+      case "pt-BR":
+        return `menos de 1 min`;
+      case "ru":
+        return `меньше 1 мин`;
+      case "vi":
+        return `dưới 1 ph`;
+      case "zh-Hans":
+        return `不到 1 分钟`;
+      case "zh-Hant":
+        return `不到 1 分鐘`;
+      case "en-XA":
+        return `[ûñðéŕ 1ɱ ~~~]`;
+      case "ar-XB":
+        return `‮under 1m‬`;
+    }
+    return `under 1m`;
+  }
   function recordLinkedFollowUp(input2) {
     const key = input2.key;
     const title = input2.title;
@@ -301513,6 +301585,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `reading incomplete`;
   }
+  function taskChecksMergedOutside() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُمج خارج التطبيق`;
+      case "cs":
+        return `sloučeno mimo aplikaci`;
+      case "de":
+        return `außerhalb der App zusammengeführt`;
+      case "es":
+        return `se fusionó fuera de la app`;
+      case "fr":
+        return `fusionnée en dehors de l’app`;
+      case "ja":
+        return `アプリの外でマージ済み`;
+      case "ko":
+        return `앱 밖에서 병합됨`;
+      case "pl":
+        return `scalono poza aplikacją`;
+      case "pt-BR":
+        return `mesclada fora do app`;
+      case "ru":
+        return `слито вне приложения`;
+      case "vi":
+        return `đã gộp bên ngoài ứng dụng`;
+      case "zh-Hans":
+        return `已在应用之外合并`;
+      case "zh-Hant":
+        return `已在 Infinitary 之外合併`;
+      case "en-XA":
+        return `[ɱéŕĝéð öûţšîðé ţĥé áþþ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮merged outside the app‬`;
+    }
+    return `merged outside the app`;
+  }
   function taskChecksNeedsDecision() {
     switch (currentLanguage()) {
       case "ar":
@@ -301847,6 +301954,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${count} neutral`;
     }
   }
+  function taskChecksNoPullRequest() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يوجد طلب سحب بعد`;
+      case "cs":
+        return `zatím bez pull requestu`;
+      case "de":
+        return `noch kein Pull Request`;
+      case "es":
+        return `aún no hay solicitud de incorporación de cambios`;
+      case "fr":
+        return `pas encore de demande de tirage`;
+      case "ja":
+        return `プルリクエストはまだありません`;
+      case "ko":
+        return `아직 끌어오기 요청 없음`;
+      case "pl":
+        return `nie ma jeszcze pull requesta`;
+      case "pt-BR":
+        return `ainda sem solicitação de pull`;
+      case "ru":
+        return `пул-реквеста пока нет`;
+      case "vi":
+        return `chưa có pull request`;
+      case "zh-Hans":
+        return `还没有拉取请求`;
+      case "zh-Hant":
+        return `還沒有 pull request`;
+      case "en-XA":
+        return `[ñö þûļļ ŕéǫûéšţ ýéţ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮no pull request yet‬`;
+    }
+    return `no pull request yet`;
+  }
   function taskChecksNone() {
     switch (currentLanguage()) {
       case "ar":
@@ -301916,6 +302058,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮none reported‬`;
     }
     return `none reported`;
+  }
+  function taskChecksOtherVersion() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تُقرأ لهذه النسخة`;
+      case "cs":
+        return `pro tuto verzi nenačteny`;
+      case "de":
+        return `für diese Version nicht gelesen`;
+      case "es":
+        return `no leídas para esta versión`;
+      case "fr":
+        return `pas lues pour cette version`;
+      case "ja":
+        return `このバージョンでは未取得`;
+      case "ko":
+        return `이 버전에서는 읽지 않음`;
+      case "pl":
+        return `nie odczytano dla tej wersji`;
+      case "pt-BR":
+        return `não lidas para esta versão`;
+      case "ru":
+        return `не прочитаны для этой версии`;
+      case "vi":
+        return `chưa đọc cho phiên bản này`;
+      case "zh-Hans":
+        return `未针对这个版本读取`;
+      case "zh-Hant":
+        return `尚未針對這個版本讀取`;
+      case "en-XA":
+        return `[ñöţ ŕéáð ƒöŕ ţĥîš ṽéŕšîöñ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮not read for this version‬`;
+    }
+    return `not read for this version`;
   }
   function taskChecksOutOfDate() {
     switch (currentLanguage()) {
@@ -314205,6 +314382,226 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Checks‬`;
     }
     return `Checks`;
+  }
+  function uiTaskFactsChecksAfter(input2) {
+    const checks = input2.checks;
+    const duration2 = input2.duration;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${checks} بعد ${duration2}`;
+      case "cs":
+        return `${checks} po ${duration2}`;
+      case "de":
+        return `${checks} nach ${duration2}`;
+      case "es":
+        return `${checks} tras ${duration2}`;
+      case "fr":
+        return `${checks} après ${duration2}`;
+      case "ja":
+        return `${checks}（${duration2}後）`;
+      case "ko":
+        return `${duration2} 후 ${checks}`;
+      case "pl":
+        return `${checks} po ${duration2}`;
+      case "pt-BR":
+        return `${checks} após ${duration2}`;
+      case "ru":
+        return `${checks} через ${duration2}`;
+      case "vi":
+        return `${checks} sau ${duration2}`;
+      case "zh-Hans":
+        return `${checks}，历时 ${duration2}`;
+      case "zh-Hant":
+        return `${duration2}後${checks}`;
+      case "en-XA":
+        return `[${checks} áƒţéŕ ${duration2} ~~~]`;
+      case "ar-XB":
+        return `${checks}‮ after ‬${duration2}`;
+    }
+    return `${checks} after ${duration2}`;
+  }
+  function uiTaskFactsChecksFor(input2) {
+    const checks = input2.checks;
+    const duration2 = input2.duration;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${checks} منذ ${duration2}`;
+      case "cs":
+        return `${checks} už ${duration2}`;
+      case "de":
+        return `${checks} seit ${duration2}`;
+      case "es":
+        return `${checks} durante ${duration2}`;
+      case "fr":
+        return `${checks} depuis ${duration2}`;
+      case "ja":
+        return `${checks}（${duration2}経過）`;
+      case "ko":
+        return `${duration2}째 ${checks}`;
+      case "pl":
+        return `${checks} od ${duration2}`;
+      case "pt-BR":
+        return `${checks} há ${duration2}`;
+      case "ru":
+        return `${checks} уже ${duration2}`;
+      case "vi":
+        return `${checks} trong ${duration2}`;
+      case "zh-Hans":
+        return `${checks}，已持续 ${duration2}`;
+      case "zh-Hant":
+        return `${checks}，持續 ${duration2}`;
+      case "en-XA":
+        return `[${checks} ƒöŕ ${duration2} ~~]`;
+      case "ar-XB":
+        return `${checks}‮ for ‬${duration2}`;
+    }
+    return `${checks} for ${duration2}`;
+  }
+  function uiTaskFactsChecksIn(input2) {
+    const checks = input2.checks;
+    const duration2 = input2.duration;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${checks} خلال ${duration2}`;
+      case "cs":
+        return `${checks} za ${duration2}`;
+      case "de":
+        return `${checks} in ${duration2}`;
+      case "es":
+        return `${checks} en ${duration2}`;
+      case "fr":
+        return `${checks} en ${duration2}`;
+      case "ja":
+        return `${checks}（${duration2}）`;
+      case "ko":
+        return `${duration2} 만에 ${checks}`;
+      case "pl":
+        return `${checks} w ${duration2}`;
+      case "pt-BR":
+        return `${checks} em ${duration2}`;
+      case "ru":
+        return `${checks} за ${duration2}`;
+      case "vi":
+        return `${checks} trong ${duration2}`;
+      case "zh-Hans":
+        return `${checks}，用时 ${duration2}`;
+      case "zh-Hant":
+        return `${checks}，耗時 ${duration2}`;
+      case "en-XA":
+        return `[${checks} îñ ${duration2} ~~]`;
+      case "ar-XB":
+        return `${checks}‮ in ‬${duration2}`;
+    }
+    return `${checks} in ${duration2}`;
+  }
+  function uiTaskFactsChecksRead(input2) {
+    const read = input2.read;
+    switch (currentLanguage()) {
+      case "ar":
+        return `القراءة ${read}`;
+      case "cs":
+        return `Načteno ${read}`;
+      case "de":
+        return `Gelesen ${read}`;
+      case "es":
+        return `Lectura ${read}`;
+      case "fr":
+        return `Lecture ${read}`;
+      case "ja":
+        return `取得 ${read}`;
+      case "ko":
+        return `${read} 읽음`;
+      case "pl":
+        return `Odczyt ${read}`;
+      case "pt-BR":
+        return `Leitura ${read}`;
+      case "ru":
+        return `Прочитано ${read}`;
+      case "vi":
+        return `Đọc ${read}`;
+      case "zh-Hans":
+        return `${read} 读取`;
+      case "zh-Hant":
+        return `${read} 讀取`;
+      case "en-XA":
+        return `[Ŕéáð ${read} ~~]`;
+      case "ar-XB":
+        return `‮Read ‬${read}`;
+    }
+    return `Read ${read}`;
+  }
+  function uiTaskFactsChecksStarted(input2) {
+    const started = input2.started;
+    switch (currentLanguage()) {
+      case "ar":
+        return `البدء ${started}`;
+      case "cs":
+        return `Začátek ${started}`;
+      case "de":
+        return `Gestartet ${started}`;
+      case "es":
+        return `Inicio ${started}`;
+      case "fr":
+        return `Début ${started}`;
+      case "ja":
+        return `開始 ${started}`;
+      case "ko":
+        return `${started} 시작`;
+      case "pl":
+        return `Start ${started}`;
+      case "pt-BR":
+        return `Início ${started}`;
+      case "ru":
+        return `Начало ${started}`;
+      case "vi":
+        return `Bắt đầu ${started}`;
+      case "zh-Hans":
+        return `${started} 开始`;
+      case "zh-Hant":
+        return `${started} 開始`;
+      case "en-XA":
+        return `[Šţáŕţéð ${started} ~~~]`;
+      case "ar-XB":
+        return `‮Started ‬${started}`;
+    }
+    return `Started ${started}`;
+  }
+  function uiTaskFactsChecksStartedRead(input2) {
+    const read = input2.read;
+    const started = input2.started;
+    switch (currentLanguage()) {
+      case "ar":
+        return `البدء ${started} · القراءة ${read}`;
+      case "cs":
+        return `Začátek ${started} · načteno ${read}`;
+      case "de":
+        return `Gestartet ${started} · gelesen ${read}`;
+      case "es":
+        return `Inicio ${started} · lectura ${read}`;
+      case "fr":
+        return `Début ${started} · lecture ${read}`;
+      case "ja":
+        return `開始 ${started} · 取得 ${read}`;
+      case "ko":
+        return `${started} 시작 · ${read} 읽음`;
+      case "pl":
+        return `Start ${started} · odczyt ${read}`;
+      case "pt-BR":
+        return `Início ${started} · leitura ${read}`;
+      case "ru":
+        return `Начало ${started} · прочитано ${read}`;
+      case "vi":
+        return `Bắt đầu ${started} · đọc ${read}`;
+      case "zh-Hans":
+        return `${started} 开始 · ${read} 读取`;
+      case "zh-Hant":
+        return `${started} 開始 · ${read} 讀取`;
+      case "en-XA":
+        return `[Šţáŕţéð ${started} · ŕéáð ${read} ~~~~~~]`;
+      case "ar-XB":
+        return `‮Started ‬${started}‮ · read ‬${read}`;
+    }
+    return `Started ${started} · read ${read}`;
   }
   function uiTaskFactsDifficulty() {
     switch (currentLanguage()) {
@@ -327132,6 +327529,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordLabelMore,
     recordLandsCare,
     recordLandsMerged,
+    recordLengthHoursMinutes,
+    recordLengthUnderMinute,
     recordLinkedFollowUp,
     recordLinkedRelated,
     recordLinkedReplaces,
@@ -331267,12 +331666,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskChecksFailed,
     taskChecksFailedCount,
     taskChecksIncomplete,
+    taskChecksMergedOutside,
     taskChecksNeedsDecision,
     taskChecksNeedsDecisionCount,
     taskChecksNeutral,
     taskChecksNeutralCount,
+    taskChecksNoPullRequest,
     taskChecksNone,
     taskChecksNoneReported,
+    taskChecksOtherVersion,
     taskChecksOutOfDate,
     taskChecksOutOfDateCount,
     taskChecksPassed,
@@ -331584,6 +331986,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     uiTaskFactsBrowser,
     uiTaskFactsBudget,
     uiTaskFactsChecks,
+    uiTaskFactsChecksAfter,
+    uiTaskFactsChecksFor,
+    uiTaskFactsChecksIn,
+    uiTaskFactsChecksRead,
+    uiTaskFactsChecksStarted,
+    uiTaskFactsChecksStartedRead,
     uiTaskFactsDifficulty,
     uiTaskFactsFoldedDone,
     uiTaskFactsFoldedMore,
@@ -335371,6 +335779,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordLabelMore": [],
     "recordLandsCare": ["care"],
     "recordLandsMerged": [],
+    "recordLengthHoursMinutes": ["hours", "minutes"],
+    "recordLengthUnderMinute": [],
     "recordLinkedFollowUp": ["key", "title"],
     "recordLinkedRelated": ["key", "title"],
     "recordLinkedReplaces": ["key", "title"],
@@ -339506,12 +339916,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskChecksFailed": [],
     "taskChecksFailedCount": ["count"],
     "taskChecksIncomplete": [],
+    "taskChecksMergedOutside": [],
     "taskChecksNeedsDecision": [],
     "taskChecksNeedsDecisionCount": ["count"],
     "taskChecksNeutral": [],
     "taskChecksNeutralCount": ["count"],
+    "taskChecksNoPullRequest": [],
     "taskChecksNone": [],
     "taskChecksNoneReported": [],
+    "taskChecksOtherVersion": [],
     "taskChecksOutOfDate": [],
     "taskChecksOutOfDateCount": ["count"],
     "taskChecksPassed": [],
@@ -339823,6 +340236,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "uiTaskFactsBrowser": [],
     "uiTaskFactsBudget": ["spent"],
     "uiTaskFactsChecks": [],
+    "uiTaskFactsChecksAfter": ["checks", "duration"],
+    "uiTaskFactsChecksFor": ["checks", "duration"],
+    "uiTaskFactsChecksIn": ["checks", "duration"],
+    "uiTaskFactsChecksRead": ["read"],
+    "uiTaskFactsChecksStarted": ["started"],
+    "uiTaskFactsChecksStartedRead": ["read", "started"],
     "uiTaskFactsDifficulty": [],
     "uiTaskFactsFoldedDone": ["count"],
     "uiTaskFactsFoldedMore": ["count"],

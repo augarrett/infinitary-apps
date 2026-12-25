@@ -4744,6 +4744,8 @@
 "recordLabelMore" = "Thêm";
 "recordLandsCare" = "độ kỹ lưỡng: %1$@";
 "recordLandsMerged" = "đã gộp";
+"recordLengthHoursMinutes" = "%1$@ g %2$@ ph";
+"recordLengthUnderMinute" = "dưới 1 ph";
 "recordLinkedFollowUp" = "đã đưa tác vụ tiếp nối vào kho chờ: “%2$@” (%1$@)";
 "recordLinkedRelated" = "liên quan đến “%2$@” (%1$@)";
 "recordLinkedReplaces" = "thay thế “%2$@” (%1$@)";
@@ -8762,10 +8764,13 @@
 "taskChecksError" = "gặp sự cố";
 "taskChecksFailed" = "thất bại";
 "taskChecksIncomplete" = "đọc chưa đầy đủ";
+"taskChecksMergedOutside" = "đã gộp bên ngoài ứng dụng";
 "taskChecksNeedsDecision" = "cần quyết định";
 "taskChecksNeutral" = "trung lập";
+"taskChecksNoPullRequest" = "chưa có pull request";
 "taskChecksNone" = "không có kiểm tra nào";
 "taskChecksNoneReported" = "chưa có báo cáo";
+"taskChecksOtherVersion" = "chưa đọc cho phiên bản này";
 "taskChecksOutOfDate" = "đã cũ";
 "taskChecksPassed" = "đã đạt";
 "taskChecksRequiredNotReported" = "bắt buộc, chưa báo cáo";
@@ -9064,6 +9069,12 @@
 "uiTaskFactsBrowser" = "Trình duyệt";
 "uiTaskFactsBudget" = "Ngân sách: %1$@";
 "uiTaskFactsChecks" = "Các kiểm tra";
+"uiTaskFactsChecksAfter" = "%1$@ sau %2$@";
+"uiTaskFactsChecksFor" = "%1$@ trong %2$@";
+"uiTaskFactsChecksIn" = "%1$@ trong %2$@";
+"uiTaskFactsChecksRead" = "Đọc %1$@";
+"uiTaskFactsChecksStarted" = "Bắt đầu %1$@";
+"uiTaskFactsChecksStartedRead" = "Bắt đầu %2$@ · đọc %1$@";
 "uiTaskFactsDifficulty" = "Độ khó";
 "uiTaskFactsModel" = "Mô hình";
 "uiTaskFactsNow" = "Hiện tại";

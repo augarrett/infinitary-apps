@@ -4744,6 +4744,8 @@
 "recordLabelMore" = "更多";
 "recordLandsCare" = "把关：%1$@";
 "recordLandsMerged" = "已合并";
+"recordLengthHoursMinutes" = "%1$@ 小时 %2$@ 分";
+"recordLengthUnderMinute" = "不到 1 分钟";
 "recordLinkedFollowUp" = "已创建后续任务：“%2$@”（%1$@）";
 "recordLinkedRelated" = "与“%2$@”（%1$@）相关";
 "recordLinkedReplaces" = "取代“%2$@”（%1$@）";
@@ -8762,10 +8764,13 @@
 "taskChecksError" = "出错";
 "taskChecksFailed" = "未通过";
 "taskChecksIncomplete" = "读取不完整";
+"taskChecksMergedOutside" = "已在应用之外合并";
 "taskChecksNeedsDecision" = "需要决定";
 "taskChecksNeutral" = "中性";
+"taskChecksNoPullRequest" = "还没有拉取请求";
 "taskChecksNone" = "没有检查";
 "taskChecksNoneReported" = "未报告任何检查";
+"taskChecksOtherVersion" = "未针对这个版本读取";
 "taskChecksOutOfDate" = "已过时";
 "taskChecksPassed" = "已通过";
 "taskChecksRequiredNotReported" = "必需，未报告";
@@ -9064,6 +9069,12 @@
 "uiTaskFactsBrowser" = "浏览器";
 "uiTaskFactsBudget" = "预算：%1$@";
 "uiTaskFactsChecks" = "检查";
+"uiTaskFactsChecksAfter" = "%1$@，历时 %2$@";
+"uiTaskFactsChecksFor" = "%1$@，已持续 %2$@";
+"uiTaskFactsChecksIn" = "%1$@，用时 %2$@";
+"uiTaskFactsChecksRead" = "%1$@ 读取";
+"uiTaskFactsChecksStarted" = "%1$@ 开始";
+"uiTaskFactsChecksStartedRead" = "%2$@ 开始 · %1$@ 读取";
 "uiTaskFactsDifficulty" = "难度";
 "uiTaskFactsModel" = "模型";
 "uiTaskFactsNow" = "当前";

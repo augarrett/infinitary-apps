@@ -4744,6 +4744,8 @@
 "recordLabelMore" = "Ещё";
 "recordLandsCare" = "тщательность: %1$@";
 "recordLandsMerged" = "слито";
+"recordLengthHoursMinutes" = "%1$@ ч %2$@ мин";
+"recordLengthUnderMinute" = "меньше 1 мин";
 "recordLinkedFollowUp" = "создана последующая задача: «%2$@» (%1$@)";
 "recordLinkedRelated" = "связана с задачей «%2$@» (%1$@)";
 "recordLinkedReplaces" = "заменяет задачу «%2$@» (%1$@)";
@@ -8762,10 +8764,13 @@
 "taskChecksError" = "с ошибкой";
 "taskChecksFailed" = "не пройдена";
 "taskChecksIncomplete" = "данные неполные";
+"taskChecksMergedOutside" = "слито вне приложения";
 "taskChecksNeedsDecision" = "ждёт решения";
 "taskChecksNeutral" = "нейтральная";
+"taskChecksNoPullRequest" = "пул-реквеста пока нет";
 "taskChecksNone" = "проверок нет";
 "taskChecksNoneReported" = "сведений нет";
+"taskChecksOtherVersion" = "не прочитаны для этой версии";
 "taskChecksOutOfDate" = "устарела";
 "taskChecksPassed" = "пройдена";
 "taskChecksRequiredNotReported" = "обязательна, не сообщила";
@@ -9064,6 +9069,12 @@
 "uiTaskFactsBrowser" = "Браузер";
 "uiTaskFactsBudget" = "Бюджет: %1$@";
 "uiTaskFactsChecks" = "Проверки";
+"uiTaskFactsChecksAfter" = "%1$@ через %2$@";
+"uiTaskFactsChecksFor" = "%1$@ уже %2$@";
+"uiTaskFactsChecksIn" = "%1$@ за %2$@";
+"uiTaskFactsChecksRead" = "Прочитано %1$@";
+"uiTaskFactsChecksStarted" = "Начало %1$@";
+"uiTaskFactsChecksStartedRead" = "Начало %2$@ · прочитано %1$@";
 "uiTaskFactsDifficulty" = "Сложность";
 "uiTaskFactsModel" = "Модель";
 "uiTaskFactsNow" = "Сейчас";
