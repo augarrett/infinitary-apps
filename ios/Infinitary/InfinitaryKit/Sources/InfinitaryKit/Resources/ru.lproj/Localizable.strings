@@ -2320,7 +2320,7 @@
 "feedPullOpened" = "Пул-реквест открыт";
 "feedReleased" = "Выпущена вне этой задачи";
 "feedRemembered" = "Старпом · запомнил: %1$@";
-"feedReported" = "Отчёт: %1$@";
+"feedReported" = "%1$@";
 "feedReportedBare" = "Отчёт отправлен";
 "feedRepositoryMoved" = "Перенесена в репозиторий %1$@";
 "feedRepositoryRestarted" = "Перенесена в репозиторий %1$@ до первого коммита; там она начнётся заново";
@@ -3234,7 +3234,6 @@
 "nowPanelBoardEmptyWorking" = "В работе пусто";
 "nowPanelBoardFindLabel" = "Поиск по доске задач";
 "nowPanelBoardFindPlaceholder" = "Найти задачу";
-"nowPanelBoardHint" = "Стрелки — перемещение · %1$@ — открыть · %2$@ — меню";
 "nowPanelBoardKeyList" = "%1$@ и %2$@";
 "nowPanelBoardLabel" = "Доска задач";
 "nowPanelBoardLandedAsks" = "Плитка опущена и спросит один раз. «Отменить» вернёт её.";
@@ -3304,7 +3303,6 @@
 "nowPanelBoardViewLanded" = "Готово · 7 д";
 "nowPanelBoardViews" = "Виды доски задач";
 "nowPanelBoardWaitRecorded" = "Ожидание записано %1$@";
-"nowPanelBoardWaitingNote" = "Карточки, которые ждут вас";
 "nowPanelCloseSearch" = "Закрыть поиск";
 "nowPanelFilterLabel" = "Фильтр задач";
 "nowPanelFilterPlaceholder" = "номер или название";
@@ -8937,6 +8935,7 @@
 "taskQueueWaitPlanParts" = "Ждёт, пока будут созданы части плана";
 "taskQueueWaitSince" = "%2$@ · с %1$@";
 "taskQueueWaitSinceUnrecorded" = "%1$@ · начало ожидания не записано";
+"taskQueueWaitStarts" = "Начнётся %1$@";
 "taskQueueWaitTag" = "Ждёт тега, в который войдёт работа: %1$@";
 "taskQueueWaitTagApart" = "Не запустится сама: ни один тег не содержит работу, слитую в нескольких проектах (%1$@; остальное в %2$@)";
 "taskQueueWaitTagApartIn" = "%2$@ в %1$@";
