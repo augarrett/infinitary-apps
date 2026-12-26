@@ -65,7 +65,9 @@ const DAY_MS = 24 * 60 * 60 * 1000;
  * it is working, its computer is no longer on the list (`gone`, so this
  * Mac's copy is all there is), or it follows once its computer is back in
  * reach or updated. With `stays`, those of the named files are still in its
- * hand-over folder there.
+ * hand-over folder there. With `storeWent`, the Antigravity program's own
+ * store that held what it read until now is gone there, even when the rest
+ * of the visit is still to finish.
  */
 export type PlacedOutsideVisit =
   | "changed"
@@ -73,7 +75,11 @@ export type PlacedOutsideVisit =
   | "waiting"
   | "gone"
   | { computer: string; until: "reach" | "update" }
-  | { visit: "changed" | "unchanged" | "waiting"; stays: readonly string[] };
+  | {
+      visit: "changed" | "unchanged" | "waiting";
+      stays: readonly string[];
+      storeWent?: boolean;
+    };
 
 /** What is due in one pass, as data a computer that runs work can be sent. */
 export type OutsideDue = { kinds: readonly DueKind[]; legacy: readonly LegacyCalls[] };
@@ -125,8 +131,7 @@ export type SavedOutsideDataOptions = {
    * its hand-over folder there, by kept name. Any answer but `gone` or a
    * later one means that computer removed them, less those in its `stays`.
    * With `filesOnly`, none of the conversation's words is due. `store` says
-   * the ledger names words due in the Antigravity program's own store there,
-   * and `changed` or `unchanged` then that it holds them no more.
+   * the ledger names words due in the Antigravity program's own store there.
    */
   placed: (
     record: TaskRecord,
@@ -403,17 +408,15 @@ export class SavedOutsideData {
       return { filesStay: stays.length > 0 };
     }
     // Its conversation is on the computer that runs it: that computer replaces it there.
-    // Asked for its files alone it leaves the program's store, so that answer says nothing of one.
-    const store = wordsDue && this.options.reads.mayBeInStore(reader, cutoff);
+    const store = wordsDue && this.options.reads.mayBeInStore(reader, due.kinds);
     const answer = await this.options.placed(record, { ...due, store }, files, !wordsDue);
     if (typeof answer === "object" && "until" in answer) return { there: answer, filesStay: false };
-    const { visit, stays } =
-      typeof answer === "object" ? answer : { visit: answer, stays: [] as readonly string[] };
+    const { visit, stays, storeWent } =
+      typeof answer === "object" ? answer : { visit: answer, stays: [], storeWent: false };
     // With that computer no longer on the list (`gone`), nothing can reach a file saved there, so
     // it leaves the ledger as a removed one does.
     removedBut(stays);
-    if (store && (visit === "changed" || visit === "unchanged"))
-      this.options.reads.storeWent(reader);
+    if (storeWent) this.options.reads.storeWent(reader);
     return { there: visit, filesStay: stays.length > 0 };
   }
 
@@ -452,7 +455,7 @@ export class SavedOutsideData {
     this.unfinished.set(reader, cleared);
     const { due: found, unread } = await cleared.dueIn(files, { ...due, noWriter }, since);
     const { store, due: dueFiles } = recordDir
-      ? await storeDue(recordDir, found, reads.mayBeInStore(reader, cutoff))
+      ? await storeDue(recordDir, found, reads.mayBeInStore(reader, due.kinds))
       : { due: found };
     let changed = records;
     if (store || dueFiles.length > 0) {
@@ -494,7 +497,7 @@ export class SavedOutsideData {
     }
     if (unread.length > 0) throw new Error(unread.join("; "));
     // Without a store now, one it begins later holds none of what is due.
-    if (reads.mayBeInStore(reader, cutoff)) reads.storeWent(reader);
+    if (reads.mayBeInStore(reader, due.kinds)) reads.storeWent(reader);
     return changed ? "changed" : "unchanged";
   }
 
