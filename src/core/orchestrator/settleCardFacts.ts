@@ -736,7 +736,7 @@ export class SettleFacts {
           "review",
           slot === "record" ? "ok" : "warn",
           label,
-          saidMark(slot === "record" ? REVIEW_SAID.verdicts.pass : REVIEW_SAID.earlier),
+          slot === "record" ? "passed" : "passed at an earlier version",
           [
             slot === "record"
               ? said("settleReviewAuthorRecordRest", {
