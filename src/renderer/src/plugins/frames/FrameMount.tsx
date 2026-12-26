@@ -434,6 +434,7 @@ export function FrameMount({
   mountRef.current = mount;
   const [failure, setFailure] = useState<MountFailure | null>(null);
   const [height, setHeight] = useState(minAutoHeight);
+  const [scrolls, setScrolls] = useState(false);
   const [drawnDocument, setDrawnDocument] = useState<string | null>(null);
   // A watchdog-armed mount that stopped answering, and the retry that
   // remounts it: a fresh document, from the same source. The first stop
@@ -537,6 +538,7 @@ export function FrameMount({
         setHeight(Math.min(maxAutoHeight, Math.max(minAutoHeight, Math.ceil(reported))));
         spec.onResize?.(reported);
       },
+      onScrollsItself: setScrolls,
       ...(spec.onUnresponsive
         ? {
             onSteady: () => {
@@ -640,6 +642,7 @@ export function FrameMount({
       src={mount.url}
       data-frame-mount={mount.mountId}
       data-frame-drawn={drawn ? "" : undefined}
+      data-frame-scrolls={scrolls ? "" : undefined}
       data-frame-steady={steady ? "" : undefined}
       data-frame-reveal={reveal ? "" : undefined}
       style={{

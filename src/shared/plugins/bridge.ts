@@ -509,6 +509,8 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
     live: z.boolean().optional(),
     /** A held page's drawing: its scripts and animations wait for `activate`. */
     held: z.boolean().optional(),
+    /** The page scrolls a list of its own (`data-inf-scrolls`), whose bar is the one to see. */
+    scrolls: z.boolean().optional(),
   }),
   z.object({
     fm: fmMarker,

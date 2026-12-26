@@ -924,8 +924,12 @@ ${FRAME_FORM_SCRIPT}
   var lastReported = "";
   var resizeQueued = false;
   var liveChange = false;
+  // Whether the page scrolls a list of its own, as it says itself.
+  function scrollsItself() {
+    return document.querySelector("[data-inf-scrolls]") !== null;
+  }
   function reading(height, width) {
-    return height + ":" + width + ":" + initialized + ":" + (hold !== null);
+    return height + ":" + width + ":" + initialized + ":" + (hold !== null) + ":" + scrollsItself();
   }
   function resize() {
     if (resizeQueued) return;
@@ -940,7 +944,7 @@ ${FRAME_FORM_SCRIPT}
       var read = reading(height, width);
       if (read === lastReported) return;
       lastReported = read;
-      var message = { type: "resize", height: height, width: width, initialized: initialized, live: liveChange };
+      var message = { type: "resize", height: height, width: width, initialized: initialized, live: liveChange, scrolls: scrollsItself() };
       // A held page's drawing: prepared, its own behavior not started.
       if (hold) message.held = true;
       post(message);
@@ -962,7 +966,7 @@ ${FRAME_FORM_SCRIPT}
     var width = document.documentElement.clientWidth;
     lastReported = reading(height, width);
     liveChange = false;
-    post({ type: "resize", height: height, width: width, initialized: true, live: false });
+    post({ type: "resize", height: height, width: width, initialized: true, live: false, scrolls: scrollsItself() });
   }
   var sizeWatch = new MutationObserver(function () {
     if (initialized && !settling) liveChange = true;
@@ -1039,4 +1043,4 @@ ${FRAME_KEYBOARD_SCRIPT}
  * to the script moves it: re-pin it in the same change, or
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
-export const FRAME_BRIDGE_SHA256 = "sha256-LDOG5yv0C7cr/KXsT53j3MmHTkY1qYjSVgq8zBxVR3M=";
+export const FRAME_BRIDGE_SHA256 = "sha256-f15/zHEFMmZtwvXTmQblRp1gCjf67niy0LfhzAHJuN4=";
