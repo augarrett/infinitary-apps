@@ -245,16 +245,18 @@ class PanelsTabJourney : TalkJourney() {
     }
 
     private fun endProcess(page: WebView) {
-        fun running(): Boolean {
-            var running = false
-            instrumentation.runOnMainSync { running = page.webViewRenderProcess?.terminate() == true }
-            return running
-        }
-        requireThat(running(), "The page's process could not be ended")
-        mark("ended the process of a ${page.javaClass.simpleName} ${Integer.toHexString(System.identityHashCode(page))}")
-        requireSoon("The page's process never ended") { !running() }
+        val before = pageProcesses()
+        var ending = false
+        instrumentation.runOnMainSync { ending = page.webViewRenderProcess?.terminate() == true }
+        requireThat(ending, "The page's process could not be ended")
+        mark("ended the process of a ${page.javaClass.simpleName} ${Integer.toHexString(System.identityHashCode(page))}, listed $before")
+        requireSoon("The page's process never ended: $before") { !pageProcesses().containsAll(before) }
         mark("the process has ended")
     }
+
+    /** The number and name of each process that draws web pages, any other app's among them. */
+    private fun pageProcesses(): Set<String> =
+        device.executeShellCommand("ps -A -o PID,NAME").lines().map { it.trim() }.filter { "sandboxed_process" in it }.toSet()
 
     private var measuredRound = 0
     private val measures = mutableListOf<String>()
