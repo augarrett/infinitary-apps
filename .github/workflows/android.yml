@@ -364,7 +364,7 @@ jobs:
       # The fallback is read only where the chooser's outputs are absent, as before it ran; the job's condition
       # keeps it from running then.
       matrix:
-        include: ${{ fromJSON('[{"number":1,"device":"tablet","parts":"panels","classes":"com.getinfinitary.app.journeys.PanelsTabJourney","load":0},{"number":2,"device":"tablet","parts":"panels","classes":"com.getinfinitary.app.journeys.PanelsTabJourney","load":0},{"number":3,"device":"tablet","parts":"panels","classes":"com.getinfinitary.app.journeys.PanelsTabJourney","load":0},{"number":4,"device":"tablet","parts":"panels","classes":"com.getinfinitary.app.journeys.PanelsTabJourney","load":0},{"number":5,"device":"tablet","parts":"panels","classes":"com.getinfinitary.app.journeys.PanelsTabJourney","load":3},{"number":6,"device":"tablet","parts":"panels","classes":"com.getinfinitary.app.journeys.PanelsTabJourney","load":3},{"number":7,"device":"tablet","parts":"panels","classes":"com.getinfinitary.app.journeys.PanelsTabJourney","load":6},{"number":8,"device":"tablet","parts":"panels","classes":"com.getinfinitary.app.journeys.PanelsTabJourney","load":6}]') }}
+        include: ${{ fromJSON('[{"number":1,"device":"tablet","parts":"panels","classes":"com.getinfinitary.app.journeys.PanelsTabJourney","load":0},{"number":2,"device":"tablet","parts":"panels","classes":"com.getinfinitary.app.journeys.PanelsTabJourney","load":0},{"number":3,"device":"tablet","parts":"panels","classes":"com.getinfinitary.app.journeys.PanelsTabJourney","load":0},{"number":4,"device":"tablet","parts":"panels","classes":"com.getinfinitary.app.journeys.PanelsTabJourney","load":0}]') }}
     steps:
       - id: source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262

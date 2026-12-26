@@ -533,6 +533,7 @@ async function main() {
   }
   for (const burner of burners) burner.kill("SIGKILL");
   mkdirSync(RESULTS, { recursive: true });
+  spawnSync("adb", ["pull", "/sdcard/Android/data/com.getinfinitary.app/files/journey-pictures", join(RESULTS, "pictures")], { stdio: "inherit", timeout: 180_000 });
   const log = openSync(join(RESULTS, "device-log.txt"), "w");
   spawnSync("adb", ["logcat", "-d", "-b", "all", "-v", "threadtime"], { stdio: ["ignore", log, log], timeout: 180_000 });
   closeSync(log);
