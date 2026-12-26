@@ -117,7 +117,10 @@ class PanelPageEndTest {
         actions = emptyList(),
     )
 
-    private val session = PhoneSession(JoinedMac(listOf("192.168.1.20:47623"), "a".repeat(43), "phone-1", "Studio"), { StandInComputer() }, scope)
+    /** Opened by the first panel, since a session reads the app's words as it opens. */
+    private val session by lazy {
+        PhoneSession(JoinedMac(listOf("192.168.1.20:47623"), "a".repeat(43), "phone-1", "Studio"), { StandInComputer() }, scope)
+    }
 
     @Before fun words() { PhoneWords.source = ResourceWords(context.resources, context.packageName) }
 
