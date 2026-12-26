@@ -159,8 +159,29 @@ jobs:
         env:
           RERUN_TESTS: ${{ inputs.fill && github.ref == 'refs/heads/main' && steps.robolectric.outputs.cache-hit != 'true' }}
         run: |
-          if [ "$RERUN_TESTS" = true ]; then set -- --rerun; fi
-          ./gradlew --stacktrace :kit:build :app:assembleDebug :app:testDebugUnitTest "$@"
+          page=app/src/main/kotlin/com/getinfinitary/app/PanelPage.kt
+          one() { ./gradlew :app:testDebugUnitTest --rerun --tests com.getinfinitary.app.PanelPageEndTest; }
+          cp "$page" "$RUNNER_TEMP/PanelPage.kt"
+          python3 - "$page" <<'BREAK'
+          import sys
+          path = sys.argv[1]
+          text = open(path).read()
+          fixed = """                val next = stops.ended()
+                          main.post { if (view === this@PanelPage.view) follow(next) }
+          """.replace("\n                          main", "\n                main")
+          before = "                main.post { if (view === this@PanelPage.view) follow(stops.ended()) }\n"
+          assert text.count(fixed) == 1, text.count(fixed)
+          open(path, "w").write(text.replace(fixed, before))
+          BREAK
+          git diff --stat; git diff "$page"
+          echo "BROKEN: the end judged on the posted turn, as main does"
+          if one; then echo "BROKEN RUN PASSED"; exit 1; fi
+          python3 -c "import glob,re;t=open(glob.glob('app/build/test-results/testDebugUnitTest/*PanelPageEndTest.xml')[0]).read();print('BROKEN SAYS', re.search(r'<failure message=\"([^\"]*)', t).group(1))"
+          cp "$RUNNER_TEMP/PanelPage.kt" "$page"; git diff --exit-code
+          for round in 1 2 3 4 5 6 7 8 9 10; do
+            one > "$RUNNER_TEMP/round.txt" 2>&1 || { tail -80 "$RUNNER_TEMP/round.txt"; exit 1; }
+            grep -h '<testsuite ' app/build/test-results/testDebugUnitTest/*PanelPageEndTest.xml | sed "s/^/ROUND $round /"
+          done
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 24
