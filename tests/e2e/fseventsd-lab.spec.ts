@@ -13,7 +13,7 @@ import { MAC_ONLY_TAG } from "./tags";
  * for a fixed time, and times how long each way of watching a folder holds
  * the main thread.
  */
-const HOLD_S = 12;
+const HOLD_S = 8;
 const lab = resolve("tests/e2e/fseventsd-lab");
 const sleep = (ms: number) => new Promise((done) => setTimeout(done, ms));
 const pids = () => {
@@ -47,6 +47,37 @@ test.beforeEach(() => {
 });
 test.describe.configure({ mode: "serial" });
 
+/** Each thread a native sample found registering with the service, or waiting for one that is. */
+const registering = (stack: string): string => {
+  if (!existsSync(stack)) return "no native sample";
+  const threads = readFileSync(stack, "utf8")
+    .split(/\n(?= {4}\d+ Thread_)/)
+    .slice(1);
+  const kept = threads.filter((one) =>
+    /register_with_server|server_gone|f2d_|CFMachPortChecker|FSEventStream/.test(one),
+  );
+  const short = (one: string) =>
+    [
+      one.split("\n")[0],
+      ...one
+        .split("\n")
+        .filter((line) =>
+          /register_with|server_gone|f2d_|CFMachPort|FSEventStream|main_queue|CFRunLoopRun|uv_|dispatch_/.test(
+            line,
+          ),
+        ),
+    ]
+      .slice(0, 24)
+      .join("\n");
+  return `registering threads ${kept.length} of ${threads.length}\n${kept.map(short).join("\n")}\nthe main thread ends in\n${(
+    threads.find((one) => one.includes("com.apple.main-thread")) ?? ""
+  )
+    .split("\n")
+    .filter((line) => /\(in (libsystem_kernel|FSEvents|CoreFoundation|libdispatch)/.test(line))
+    .slice(0, 16)
+    .join("\n")}`;
+};
+
 const shot = (name: string, text: string) => {
   console.log(`\n===== ${name}\n${text}`);
   mkdirSync(resolve("playwright-report/fseventsd"), { recursive: true });
@@ -74,7 +105,7 @@ for (const mode of ["none", "main", "worker", "child", "helper"])
     const lines: string[] = [
       execFileSync("/usr/bin/sw_vers", { encoding: "utf8" }).replaceAll("\n", " "),
     ];
-    const app = spawn(electron, [join(lab, "main.cjs"), mode, watched, out, String(HOLD_S + 14)], {
+    const app = spawn(electron, [join(lab, "main.cjs"), mode, watched, out, String(HOLD_S + 10)], {
       env: { ...process.env, HELPER: helper },
       stdio: "ignore",
     });
@@ -157,7 +188,26 @@ test("the app through a restart", { tag: MAC_ONLY_TAG }, async () => {
     lines.push(
       `gaps ${JSON.stringify(await app.evaluate(() => (globalThis as unknown as { labGaps: { gaps: unknown } }).labGaps.gaps))}`,
     );
-    lines.push(readFileSync(stack, "utf8").split("\n").slice(0, 70).join("\n"));
+    lines.push(registering(stack));
+    lines.push(
+      `watched here ${JSON.stringify(
+        await app.evaluate(() => {
+          const report = process.report as unknown as { excludeNetwork: boolean };
+          report.excludeNetwork = true;
+          type Loop = { type: string; filename?: string; is_active: boolean }[];
+          const read = process.report?.getReport() as unknown as {
+            libuv: Loop;
+            workers?: { libuv: Loop }[];
+          };
+          const folders = (loop: Loop) =>
+            loop.filter((one) => one.type === "fs_event").map((one) => one.filename);
+          return {
+            main: folders(read.libuv),
+            workers: (read.workers ?? []).map((w) => folders(w.libuv)),
+          };
+        }),
+      )}`,
+    );
     shot("app", lines.join("\n"));
   } finally {
     await close();

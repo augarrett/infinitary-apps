@@ -4,8 +4,8 @@
 #include <stdio.h>
 #include <unistd.h>
 static void heard(ConstFSEventStreamRef s, void *i, size_t n, void *paths, const FSEventStreamEventFlags f[], const FSEventStreamEventId id[]) {
-  (void)s; (void)i; (void)f; (void)id;
-  for (size_t k = 0; k < n; k++) { fputs(((char **)paths)[k], stdout); fputc(0, stdout); }
+  (void)s; (void)i; (void)id;
+  for (size_t k = 0; k < n; k++) { printf("%x %s", (unsigned)f[k], ((char **)paths)[k]); fputc(0, stdout); }
   fflush(stdout);
 }
 int main(int argc, char **argv) {
