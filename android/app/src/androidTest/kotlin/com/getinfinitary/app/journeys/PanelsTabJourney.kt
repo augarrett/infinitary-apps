@@ -263,8 +263,8 @@ class PanelsTabJourney : TalkJourney() {
         val line = "round $measuredRound $why: ${if (retry) "RETRY" else if (drew) "drawn" else "NEVER"} after ${android.os.SystemClock.uptimeMillis() - from} ms"
         measures += line
         mark(line)
+        if (why == "Ended in view once") picture("in-view-once-round-$measuredRound-${if (retry) "retry" else "drawn"}")
         if (!drew || retry) {
-            picture("measured-$measuredRound-$why")
             if (retry) tap(By.text("Retry"))
             soon(60_000) { pageAt("Tally 42") != null }
         }
