@@ -454,6 +454,9 @@ async function main() {
   const scratch = mkdtempSync(join(tmpdir(), "android-journeys-"));
   if (shape === "foldable") await alignFoldStates(scratch);
   const deviceControl = await startDeviceControl();
+  adb("logcat", "-G", "64M");
+  const burners = Array.from({ length: Number(process.env.MEASURE_LOAD ?? 0) }, () =>
+    spawn("sh", ["-c", "while :; do :; done"], { stdio: "ignore" }));
   // The test APK stays installed for every class, and the bridge runs from a copy of it the app's reinstall leaves alone.
   if (onDevice) {
     adb("install", "-r", "-t", TEST_APK);
@@ -528,6 +531,11 @@ async function main() {
     }
     times[testClass] = Date.now() - started;
   }
+  for (const burner of burners) burner.kill("SIGKILL");
+  mkdirSync(RESULTS, { recursive: true });
+  const log = openSync(join(RESULTS, "device-log.txt"), "w");
+  spawnSync("adb", ["logcat", "-d", "-b", "all", "-v", "threadtime"], { stdio: ["ignore", log, log], timeout: 180_000 });
+  closeSync(log);
   rmSync(scratch, { recursive: true, force: true });
   deviceControl.server.close();
   console.log(`journey shape ${shape}`);

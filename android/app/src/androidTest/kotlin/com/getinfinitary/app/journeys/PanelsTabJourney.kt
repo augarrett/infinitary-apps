@@ -113,7 +113,8 @@ class PanelsTabJourney : TalkJourney() {
         tap(header("phone-tally"))
         requireWordsOnPage("Tally 42", "Opened again, the panel draws", 60_000)
         requireWordsOnPage("Sound allowed", "The pressed panel's page after the relaunch starts sound with no tap in it", 20_000)
-        verifyPanelPageEnds()
+        repeat(10) { round -> measuredRound = round; verifyPanelPageEnds() }
+        org.junit.Assert.fail("MEASURED ${measures.size} redraws, ${measures.count { "RETRY" in it || "NEVER" in it }} wrong\n" + measures.joinToString("\n"))
         verifyPanelCards()
         verifyPanelDraftAndSettings()
         pressCtrl(KeyEvent.KEYCODE_4)
@@ -217,6 +218,7 @@ class PanelsTabJourney : TalkJourney() {
         endProcess(first)
         requireDrawnAgain(first, "Ended in view once")
         endProcess(panelPage())
+        mark("the second end in view, Retry expected")
         requireVisible(By.res("panel-unresponsive-phone-tally"), "Retry, once the page ended twice in view", 20_000)
         picture("panels-page-stopped-twice")
         tap(By.text("Retry"))
@@ -244,13 +246,27 @@ class PanelsTabJourney : TalkJourney() {
     private fun endProcess(page: WebView) {
         var ended = false
         instrumentation.runOnMainSync { ended = page.webViewRenderProcess?.terminate() == true }
+        mark("ended the process of a ${page.javaClass.simpleName} ${Integer.toHexString(System.identityHashCode(page))}, $ended")
         requireThat(ended, "The page's process could not be ended")
     }
 
-    /** The panel's drawing is back on a new page, with no Retry in its place. */
+    private var measuredRound = 0
+    private val measures = mutableListOf<String>()
+
+    private fun mark(text: String) { android.util.Log.i("PanelTrace", "JOURNEY round $measuredRound: $text") }
+
     private fun requireDrawnAgain(old: WebView, why: String) {
-        requireSoon("$why: the panel never drew afresh", 60_000) { panelPage() !== old && pageAt("Tally 42") != null }
-        requireThat(!exists(By.res("panel-unresponsive-phone-tally")), "$why: the panel offers Retry")
+        val from = android.os.SystemClock.uptimeMillis()
+        val drew = soon(60_000) { panelPage() !== old && pageAt("Tally 42") != null }
+        val retry = exists(By.res("panel-unresponsive-phone-tally"))
+        val line = "round $measuredRound $why: ${if (retry) "RETRY" else if (drew) "drawn" else "NEVER"} after ${android.os.SystemClock.uptimeMillis() - from} ms"
+        measures += line
+        mark(line)
+        if (!drew || retry) {
+            picture("measured-$measuredRound-$why")
+            if (retry) tap(By.text("Retry"))
+            soon(60_000) { pageAt("Tally 42") != null }
+        }
     }
 
     /**
