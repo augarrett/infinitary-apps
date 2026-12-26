@@ -251,7 +251,7 @@ public enum PhoneSwipeDecision {
     /// off the stage until that read is in, as the Mac does (`asksSecondRead`, src/shared/reviewAdvice.ts), so its tap
     /// flies the card off like any other while no throw presses it.
     public static func asksSecondRead(_ action: PhoneJSON) -> Bool {
-        action["critique"].flag || action["advise"].flag
+        action["critique"].flag
     }
 
     /// Which way a tapped footer button flies a card off the deck in Swipe to decide mode.

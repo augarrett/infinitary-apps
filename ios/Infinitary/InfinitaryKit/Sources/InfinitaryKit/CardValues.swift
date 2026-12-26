@@ -182,7 +182,7 @@ public struct PhoneCard: Decodable, Identifiable, Sendable {
     /// for its close-out stays held.
     public func comesForward(on board: PhoneBoard?) -> Bool {
         guard !isPast, value["ended"] == .null, taskID != nil else { return false }
-        return board?.tasks.contains { $0.awayCardId == id } == true
+        return board?.tasks.contains { $0.awayCardId == id && $0.id == taskID } == true
     }
     public var body: String { value["body"].text! }
     public var offerID: String? { value["offerId"].text }
