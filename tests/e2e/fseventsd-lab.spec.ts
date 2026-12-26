@@ -16,26 +16,16 @@ import { MAC_ONLY_TAG } from "./tags";
 const HOLD_S = 8;
 const lab = resolve("tests/e2e/fseventsd-lab");
 const sleep = (ms: number) => new Promise((done) => setTimeout(done, ms));
-const pids = () => {
-  try {
-    return execFileSync("/usr/bin/pgrep", ["-x", "fseventsd"], { encoding: "utf8" }).trim();
-  } catch {
-    return "";
-  }
-};
-const clock = () => new Date().toISOString().slice(11, 23);
-
 async function restartHeld(say: (line: string) => void): Promise<void> {
-  const old = pids();
-  say(`${clock()} ending fseventsd ${old}`);
-  execFileSync("/usr/bin/sudo", ["-n", "/bin/kill", "-TERM", old]);
-  let fresh = "";
-  for (let n = 0; n < 4000 && (!fresh || fresh === old); n++) fresh = pids();
-  execFileSync("/usr/bin/sudo", ["-n", "/bin/kill", "-STOP", fresh]);
-  say(`${clock()} new fseventsd ${fresh} held`);
-  await sleep(HOLD_S * 1000);
-  execFileSync("/usr/bin/sudo", ["-n", "/bin/kill", "-CONT", fresh]);
-  say(`${clock()} new fseventsd ${fresh} let go`);
+  const hold = join(scratchDir("fseventsd-lab-"), "hold");
+  execFileSync("/usr/bin/xcrun", ["clang", "-O2", "-o", hold, join(lab, "hold.c")]);
+  await new Promise<void>((done) => {
+    const run = spawn("/usr/bin/sudo", ["-n", hold, String(HOLD_S)], {
+      stdio: ["ignore", "pipe", "inherit"],
+    });
+    run.stdout.on("data", (text) => say(String(text).trim()));
+    run.on("close", () => done());
+  });
 }
 
 test.beforeEach(() => {
