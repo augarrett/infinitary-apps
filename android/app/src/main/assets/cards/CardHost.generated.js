@@ -366343,7 +366343,7 @@ ${FRAME_TAG_SCRIPT}
   }
 `;
   const FRAME_PRIVATE_SCRIPT = `
-  var privacy = { on: document.documentElement.hasAttribute("${FRAME_PRIVATE_ATTRIBUTE}"), words: null, found: new Map(), revealed: new Set(), showing: false, elsewhere: false, hidden: null, figures: new Set(), label: null, pointing: null, queued: false, x: 0, y: 0 };
+  var privacy = { on: document.documentElement.hasAttribute("${FRAME_PRIVATE_ATTRIBUTE}"), words: null, found: new Map(), revealed: new Set(), showing: false, elsewhere: false, hidden: null, figures: new Set(), label: null, pointing: null, queued: false, x: 0, y: 0, pressed: null };
 ${FRAME_PRIVATE_FINDER}
   // Never read: code, and parts a person types in; text fields draw dots (PRIVATE_FIELDS), a list box and an editable region draw neither (docs/private-details.md).
   var PRIVATE_SKIP = "script,style,noscript,template,textarea,input,select,[contenteditable]";
@@ -366532,8 +366532,14 @@ ${FRAME_PRIVATE_FINDER}
     requestAnimationFrame(function () { privacy.queued = false; privatePoint(privateAt(privacy.x, privacy.y)); });
   }, { passive: true });
   document.addEventListener("pointerdown", privateUnlabel, true);
-  window.addEventListener("click", function (event) {
+  // Read at the press and its release, as the window reads its own (privateOnScreen.ts): the page may move before the click.
+  window.addEventListener("pointerdown", function (event) { privacy.pressed = privateAt(event.clientX, event.clientY); }, true);
+  window.addEventListener("pointerup", function (event) {
     var hit = privateAt(event.clientX, event.clientY);
+    if (!hit || !privacy.pressed || hit.detail.text !== privacy.pressed.detail.text) privacy.pressed = null;
+  }, true);
+  window.addEventListener("click", function (event) {
+    var hit = event.detail > 0 ? privacy.pressed : privateAt(event.clientX, event.clientY);
     if (!hit) return;
     // The press shows the words and does nothing else.
     event.preventDefault();
@@ -368270,7 +368276,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-LDOG5yv0C7cr/KXsT53j3MmHTkY1qYjSVgq8zBxVR3M=";
+  const FRAME_BRIDGE_SHA256 = "sha256-itaI+lU8bU2KlZsHo4dHLOGQ91acmWI9dRbiCydoXIc=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
