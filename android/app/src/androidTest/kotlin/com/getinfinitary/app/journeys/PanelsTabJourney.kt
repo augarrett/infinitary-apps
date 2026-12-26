@@ -245,10 +245,15 @@ class PanelsTabJourney : TalkJourney() {
     }
 
     private fun endProcess(page: WebView) {
-        var ended = false
-        instrumentation.runOnMainSync { ended = page.webViewRenderProcess?.terminate() == true }
-        mark("ended the process of a ${page.javaClass.simpleName} ${Integer.toHexString(System.identityHashCode(page))}, $ended")
-        requireThat(ended, "The page's process could not be ended")
+        fun running(): Boolean {
+            var running = false
+            instrumentation.runOnMainSync { running = page.webViewRenderProcess?.terminate() == true }
+            return running
+        }
+        requireThat(running(), "The page's process could not be ended")
+        mark("ended the process of a ${page.javaClass.simpleName} ${Integer.toHexString(System.identityHashCode(page))}")
+        requireSoon("The page's process never ended") { !running() }
+        mark("the process has ended")
     }
 
     private var measuredRound = 0
