@@ -8,10 +8,12 @@ import android.webkit.ValueCallback
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.test.core.app.ApplicationProvider
+import androidx.webkit.JavaScriptExecutionException
 import androidx.webkit.JavaScriptReplyProxy
 import androidx.webkit.WebMessageCompat
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
+import androidx.webkit.WebViewOutcomeReceiver
 import com.getinfinitary.kit.JoinedMac
 import com.getinfinitary.kit.PhoneCardFileOpening
 import com.getinfinitary.kit.PhoneCardFileStore
@@ -100,6 +102,7 @@ class PanelPageEndTest {
     private object NoReply : JavaScriptReplyProxy() {
         override fun postMessage(message: String) = Unit
         override fun postMessage(arrayBuffer: ByteArray) = Unit
+        override fun executeJavaScript(script: String, answer: WebViewOutcomeReceiver<String, JavaScriptExecutionException>?) = Unit
     }
 
     private enum class Event { Leave, Return, End, Answer, Turn }
