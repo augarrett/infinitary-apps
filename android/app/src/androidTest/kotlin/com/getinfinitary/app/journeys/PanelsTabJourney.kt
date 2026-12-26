@@ -13,6 +13,7 @@ import androidx.test.runner.lifecycle.Stage
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.BySelector
 import androidx.test.uiautomator.Direction
+import com.getinfinitary.app.CardBody
 import org.json.JSONObject
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -223,7 +224,7 @@ class PanelsTabJourney : TalkJourney() {
         requireWordsOnPage("Tally 42", "Retry draws the panel", 60_000)
     }
 
-    /** The panel's page as its window draws it. */
+    /** The panel's page as its window draws it, never the card's body a tablet's Home draws beside the panels. */
     private fun panelPage(): WebView {
         var found: WebView? = null
         requireSoon("The window draws no panel page") {
@@ -237,7 +238,7 @@ class PanelsTabJourney : TalkJourney() {
     }
 
     private fun pageIn(view: View): WebView? {
-        if (view is WebView) return view.takeIf { it.isShown }
+        if (view is WebView) return view.takeIf { it.isShown && it !is CardBody }
         return (view as? ViewGroup)?.children?.firstNotNullOfOrNull(::pageIn)
     }
 
