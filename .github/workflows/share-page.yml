@@ -9,53 +9,30 @@ name: share-page
 # no secret and publishes nothing.
 on:
   push:
-    branches:
-      - "inf/**"
-      - "fm/task-*"
-    paths:
-      - "src/share-page/**"
-      - "src/shared/share/**"
-      - "src/core/cardLinks/**"
-      - "src/shared/plugins/**"
-      - "src/shared/i18n/**"
-      - "src/shared/linkify.ts"
-      - "src/renderer/src/design/tokens/**"
-      - "src/renderer/src/design/assets/fonts/**"
-      - "tests/share-page/**"
-      - "scripts/build-share-page.ts"
-      - "playwright.share-page.config.ts"
-      - ".github/workflows/share-page.yml"
-  pull_request:
-    paths:
-      - "src/share-page/**"
-      - "src/shared/share/**"
-      - "src/core/cardLinks/**"
-      - "src/shared/plugins/**"
-      - "src/shared/i18n/**"
-      - "src/shared/linkify.ts"
-      - "src/renderer/src/design/tokens/**"
-      - "src/renderer/src/design/assets/fonts/**"
-      - "tests/share-page/**"
-      - "scripts/build-share-page.ts"
-      - "playwright.share-page.config.ts"
-      - ".github/workflows/share-page.yml"
+    branches: ["tmp/share-page-press-fixed"]
 
 permissions:
   contents: read
 
-concurrency:
-  group: share-page-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   # Its name leads with what started it (scripts/ci-job-names.mjs).
   browsers:
-    name: ${{ github.event_name == 'pull_request' && 'Pull request · Shared card page in three browsers (Linux)' || 'Branch push · Shared card page in three browsers (Linux)' }}
+    name: Diagnostic · ${{ matrix.part.name }}
     # The browsers run in a container, which GitHub's hosted machines can
     # start; some of the project's own Linux machines are containers
     # themselves.
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        part:
+          - { name: "events", run: "zz-probe --project chromium-desktop --project firefox-desktop --project webkit-desktop" }
+          - { name: "touch", run: "zz-probe --project chromium-desktop --project chromium-phone --grep touch" }
+          - { name: "press", run: "press.spec" }
+          - { name: "natural 1", run: "together --project webkit-desktop --grep 'two browsers vote' --repeat-each 200" }
+          - { name: "natural 2", run: "together --project webkit-desktop --grep 'two browsers vote' --repeat-each 200" }
+          - { name: "natural 3", run: "together --project webkit-desktop --grep 'two browsers vote' --repeat-each 200" }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -97,11 +74,11 @@ jobs:
             --user "$(id -u):$(id -g)" --env CI --env HOME --env PATH \
             --volume "$HOME:$HOME" --volume "$RUNNER_TOOL_CACHE:$RUNNER_TOOL_CACHE:ro" \
             --workdir "$GITHUB_WORKSPACE" "$BROWSERS_IMAGE" \
-            node_modules/.bin/playwright test --config playwright.share-page.config.ts
+            node_modules/.bin/playwright test --config playwright.share-page.config.ts ${{ matrix.part.run }}
       - if: ${{ failure() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: share-page-results
+          name: share-page-results-${{ strategy.job-index }}
           path: |
             out/share-page-results/
             out/share-page-report/
