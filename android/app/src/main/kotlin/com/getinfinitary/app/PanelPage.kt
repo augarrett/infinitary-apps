@@ -158,6 +158,8 @@ class PanelPage(
         }
         view = web
         stops.made()
+        madeAt = android.os.SystemClock.uptimeMillis()
+        trace("view made")
         waiting = false
         load()
         return web
@@ -165,6 +167,7 @@ class PanelPage(
 
     /** Reads the panel's files and its library, then loads the parent page, which mounts it once loaded. */
     private fun load() {
+        trace("load")
         loading?.cancel()
         stand = Stand.Loading
         val panel = panel
@@ -183,6 +186,7 @@ class PanelPage(
                     PhonePanelFiles.read(answer)
                 }
                 val library = library(files.builtFor)
+                trace("files here")
                 assets?.serve(library.files, files.files)
                 val fields = mutableMapOf<String, JsonElement>(
                     "mount" to JsonPrimitive(mount),
@@ -217,6 +221,7 @@ class PanelPage(
 
     /** The panel's own Try again after its page stopped: a fresh page, from the files read again. */
     fun retry() {
+        trace("retry")
         stops.retry()
         remount()
     }
@@ -227,7 +232,14 @@ class PanelPage(
         generation += 1
     }
 
+    private var madeAt = 0L
+    private fun trace(text: String) {
+        MainStalls.start()
+        android.util.Log.i("PanelTrace", "${panel.id}${if (card != null) "/card" else ""} gen=$generation age=${android.os.SystemClock.uptimeMillis() - madeAt} sight=${stops.sight} waiting=${stops.waiting} stand=${stand.javaClass.simpleName} | $text")
+    }
+
     private fun follow(next: PhonePanelStops.Next) {
+        trace("follow $next")
         when (next) {
             PhonePanelStops.Next.Redraw -> remount()
             PhonePanelStops.Next.Wait -> { close(); waiting = true }
@@ -244,7 +256,10 @@ class PanelPage(
             else -> PhonePanelStops.Sight.Hidden
         }
         // Before any later push, so the page hears them in order.
-        if (stops.see(sight)) remount() else catchUp()
+        val before = stops.sight
+        val again = stops.see(sight)
+        if (before != sight || again) trace("see from=$before again=$again")
+        if (again) remount() else catchUp()
     }
 
     /** The panel changed on the computer (a new version, a stop): a new version draws from its own files. */
@@ -359,7 +374,7 @@ class PanelPage(
         )
         val told = view ?: return
         told.evaluateJavascript("window.phonePanel.state(${PhoneJson.write(state)});true") { answer ->
-            if (answer == "true" && told === view) stops.answered()
+            if (answer == "true" && told === view) { trace("answered"); stops.answered() }
         }
     }
 
@@ -439,6 +454,7 @@ class PanelPage(
         when (payload["type"].text) {
             "loaded" -> answer(null)
             "mounted" -> {
+                trace("mounted")
                 stand = Stand.Drawn
                 tellState()
                 answer(null)
@@ -464,8 +480,9 @@ class PanelPage(
             }
             "shown" -> { said = payload["shown"] == JsonPrimitive(true); look(); answer(null) }
             // The page goes after its answer, never inside WebView's own call.
-            "unresponsive" -> { answer(null); main.post { if (view === web) follow(stops.stopped()) } }
-            "steady" -> { stops.steady(); answer(null) }
+            "trace" -> { trace("page: ${payload["text"].text}"); answer(null) }
+            "unresponsive" -> { trace("page says unresponsive"); answer(null); main.post { if (view === web) follow(stops.stopped()) } }
+            "steady" -> { trace("steady"); stops.steady(); answer(null) }
             "cards" -> {
                 val cards = onCards ?: return answer(null, PhoneMessages.`phonePanelWebCannotDo`())
                 try { answer(cards(payload ?: JsonNull)) } catch (error: PhoneError.Refused) { answer(null, error.reason) }
@@ -510,13 +527,12 @@ class PanelPage(
             request.isForMainFrame || request.url.toString() != "https://panel-$mount.$SITE/"
 
         override fun onPageFinished(view: WebView, url: String) {
+            trace("page finished mine=${view === this@PanelPage.view}")
             if (view === this@PanelPage.view) mount()
         }
 
         override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
-            // Every WebView of the ended process is gone; `PhonePanelStops` says what this page does about it. It judges the
-            // end here, as the app hears it: the page's last answer can still arrive before the posted turn, and the panel
-            // would then take an end from while the app was away for one in view. Only the view's own leaving waits a turn.
+            trace("render process gone mine=${view === this@PanelPage.view} crashed=${detail.didCrash()}")
             if (view === this@PanelPage.view) {
                 val next = stops.ended()
                 main.post { if (view === this@PanelPage.view) follow(next) }
@@ -558,6 +574,7 @@ class PanelPage(
                 "panel-$mount.$SITE" -> {
                     if (path.isEmpty()) {
                         val (body, csp) = document ?: return null
+                        android.util.Log.i("PanelTrace", "document served for $mount")
                         respond(body, "text/html", "utf-8", mapOf("Content-Security-Policy" to csp))
                     } else files[path]?.let { respond(it.data, type(path)) }
                 }
@@ -611,5 +628,26 @@ class PanelPage(
             var id=++next;asks.set(id,{resolve:resolve,reject:reject});port.postMessage(JSON.stringify({id:id,message:message}));});}}}};})();</script>
             <script src="$ORIGIN/assets/cards/PanelHost.generated.js"></script></head><body></body></html>
         """.trimIndent()
+    }
+}
+
+/** Says each time the main thread kept a posted call waiting for half a second or longer. */
+private object MainStalls {
+    private var started = false
+    fun start() {
+        if (started) return
+        started = true
+        val main = Handler(Looper.getMainLooper())
+        kotlin.concurrent.thread(isDaemon = true, name = "main-stalls") {
+            while (true) {
+                val asked = android.os.SystemClock.uptimeMillis()
+                val done = java.util.concurrent.CountDownLatch(1)
+                main.post { done.countDown() }
+                done.await()
+                val waited = android.os.SystemClock.uptimeMillis() - asked
+                if (waited >= 500) android.util.Log.i("PanelTrace", "main thread stalled $waited ms")
+                Thread.sleep(100)
+            }
+        }
     }
 }

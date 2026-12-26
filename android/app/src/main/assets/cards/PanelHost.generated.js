@@ -382124,6 +382124,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       }
       switch (message.type) {
         case "ready":
+          window.__trace?.("frame ready");
           if (message.document && this.retiredDocuments.has(message.document)) return;
           if (this.documentId !== message.document) {
             if (this.documentId !== void 0) this.spec.onPrivateShown?.(this.documentId, false);
@@ -382756,6 +382757,9 @@ ${FRAME_KEYBOARD_SCRIPT}
       this.expectedAfter = this.mainAsked;
     }
     tick() {
+      const tnow = Date.now();
+      window.__trace?.(`tick +${tnow - (this.tickAt ?? tnow)} ready=${this.ready} paused=${this.deps.paused?.() === true} unborn=${this.unborn} missed=${this.missed} kept=${this.kept} ping=${this.pingSeq} pong=${this.answeredSeq}`);
+      this.tickAt = tnow;
       if (this.deps.paused?.()) {
         this.restartStreak();
         this.sleepWhileHidden();
@@ -382824,6 +382828,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       void ask2().then(heard, heard);
     }
     unresponsive() {
+      window.__trace?.(`unresponsive ready=${this.ready} unborn=${this.unborn} missed=${this.missed}`);
       this.disarmWatchdog();
       this.ready = false;
       for (const heard of this.hearing.values()) heard();
@@ -384394,6 +384399,13 @@ svg { ${pinned} }
       });
       const boots = `src="${frameLibUrl(FRAME_LIB_BOOT)}"`;
       const body = site ? built.replace(boots, `src="${at(frameLibUrl(FRAME_LIB_BOOT))}"`) : built;
+      let lastRound = -1, out = 0;
+      window.__trace = (text) => {
+        const at = Date.now();
+        out += 1;
+        void native({ type: "trace", text: `${at} last-round=${lastRound} unanswered=${out - 1} | ${text}` }).then(() => { out -= 1; lastRound = Date.now() - at; }, () => { out -= 1; });
+      };
+      window.__trace("hashed, handing over the document");
       await native({ type: "document", body, csp });
       state = { collapsed: value.collapsed, shown: true, asks: {} };
       pageScheme(value.theme);
@@ -384416,6 +384428,7 @@ svg { ${pinned} }
             });
           },
           onDrawn: (height) => {
+            window.__trace(`drawn ${height}`);
             sendScale();
             void native({ type: "drawn", height: Math.max(0, Math.ceil(height)) }).catch(() => {
             });
@@ -384442,6 +384455,7 @@ svg { ${pinned} }
         { post: (message) => frame?.contentWindow?.postMessage(message, "*") }
       );
       controller.setTheme(value.theme, phoneThemeRule(value.theme, value.colorTheme));
+      window.__trace("expect document");
       controller.expectDocument();
       frame.src = at(panelMountUrl(mount));
       document.body.replaceChildren(frame);
