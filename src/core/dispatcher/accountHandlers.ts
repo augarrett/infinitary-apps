@@ -67,7 +67,9 @@ export function changeThere(channel: string, args: readonly unknown[]): string |
  * An account's own settings and its disconnect, on the computer that holds
  * it: this Mac's own, or a computer that runs work's own (docs/helper.md,
  * "Its own sign-ins"), each through the computer port. The core dispatcher
- * validates requests and authority before these calls.
+ * validates requests and authority before these calls. A custom
+ * connection's model sizes are the exception: they change only this
+ * computer's own connection, through its vault, and emit the models change.
  */
 export function accountHandlers(
   services: CoreServices,
