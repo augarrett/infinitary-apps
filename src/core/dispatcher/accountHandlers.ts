@@ -11,6 +11,7 @@ type AccountHandlers = {
     | "inf:auth:missing-clients"
     | "inf:auth:install-client"
     | "inf:accounts:try-again"
+    | "inf:accounts:custom:model-sizes:set"
     | "inf:accounts:remove"
     | "inf:accounts:rename"
     | "inf:accounts:set-enabled"
@@ -68,7 +69,10 @@ export function changeThere(channel: string, args: readonly unknown[]): string |
  * "Its own sign-ins"), each through the computer port. The core dispatcher
  * validates requests and authority before these calls.
  */
-export function accountHandlers(services: CoreServices): AccountHandlers {
+export function accountHandlers(
+  services: CoreServices,
+  emit: (channel: "inf:models:changed", payload: { ok: true }) => void,
+): AccountHandlers {
   const at = (deviceId: string | undefined) => services.computerPort.at(deviceId ?? null).signIns;
   const setupClients = clientSetup(services);
   return {
@@ -84,6 +88,19 @@ export function accountHandlers(services: CoreServices): AccountHandlers {
       if (change)
         services.firstmate.notifyOp({ facts: { kind: "claude-disconnected", ...change } }, "agent");
       return { ok: true as const };
+    },
+    "inf:accounts:custom:model-sizes:set": async (accountId, modelId, context, output) => {
+      const changed = await services.vault.customConnections.customSetModelSizes(
+        accountId,
+        modelId,
+        context,
+        output,
+      );
+      if (changed) {
+        services.slots.reconcile();
+        emit("inf:models:changed", { ok: true });
+      }
+      return { ok: true as const, changed };
     },
     "inf:accounts:rename": async (accountId, label, deviceId) => {
       await at(deviceId).set({ kind: "rename", accountId, label });
